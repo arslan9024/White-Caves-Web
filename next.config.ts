@@ -6,7 +6,10 @@ import type { NextConfig } from "next";
 function loadCentralWebEnv(): Record<string, string> {
   const envFile = path.resolve(process.cwd(), "../secrets/web-public.env");
   const out: Record<string, string> = {};
-  if (!fs.existsSync(envFile)) return out;
+  if (!fs.existsSync(envFile)) {
+    console.warn(`[next.config.ts] Optional central env file not found at ${envFile}; using process.env.`);
+    return out;
+  }
   for (const line of fs.readFileSync(envFile, "utf8").split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#")) continue;
