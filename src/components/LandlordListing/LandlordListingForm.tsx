@@ -5,6 +5,7 @@
 // AEG-042: < 350 lines
 
 import { useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { CheckCircle2 } from 'lucide-react';
 import { INITIAL_FORM_DATA, type LandlordListingFormData } from './listing.data';
 import { LandlordListingStepOne } from './LandlordListingStepOne';
@@ -18,6 +19,7 @@ const LABEL_CLS =
   'block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5 uppercase tracking-wide';
 
 export const LandlordListingForm = () => {
+  const router = useRouter();
   const [form, setForm] = useState<LandlordListingFormData>(INITIAL_FORM_DATA);
   const [submitted, setSubmitted] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
@@ -41,7 +43,7 @@ export const LandlordListingForm = () => {
     });
     setSubmitted(true);
     setTimeout(() => {
-      window.location.href = `${LANDLORD_PORTAL}?${params.toString()}`;
+      router.push(`${LANDLORD_PORTAL}?${params.toString()}`);
     }, 2000);
   };
 

@@ -110,7 +110,7 @@ export const PropertyDirectory = ({ initialProperties }: PropertyDirectoryProps)
           <span className="text-zinc-500 font-medium">Sort By:</span>
           <select
             value={sortOption}
-            onChange={(e) => setSortOption(e.target.value as any)}
+            onChange={(e) => setSortOption(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
             className="px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:border-red-500 font-medium"
           >
             <option value="featured">Featured First</option>

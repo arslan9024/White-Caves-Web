@@ -10,7 +10,6 @@ import {
   Lock,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
   Phone,
   Mail,
   User,

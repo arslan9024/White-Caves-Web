@@ -55,7 +55,7 @@ export const TestimonialsSection = () => {
                   <Star key={i} size={14} fill="currentColor" />
                 ))}
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300 italic leading-relaxed mb-6">"{t.quote}"</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 italic leading-relaxed mb-6">&ldquo;{t.quote}&rdquo;</p>
               <div>
                 <p className="font-bold text-sm text-zinc-900 dark:text-white">{t.author}</p>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.title}</p>

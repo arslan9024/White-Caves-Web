@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { OffPlanProject } from '@/data/offplan.data';
-import { Calendar, Building, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Calendar, Building, Sparkles, ArrowRight } from 'lucide-react';
 import { WHATSAPP_LINK } from '@/data/nav.data';
 
 interface OffPlanShowcaseProps {

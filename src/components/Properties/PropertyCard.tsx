@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Bed, Bath, Square, MapPin } from 'lucide-react';
@@ -18,25 +18,28 @@ interface PropertyCardProps {
   property: Property;
 }
 
+const subscribePrefs = (callback: () => void) => {
+  window.addEventListener('wc:preferences-change', callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    window.removeEventListener('wc:preferences-change', callback);
+    window.removeEventListener('storage', callback);
+  };
+};
+
+const getCurrencySnapshot = (): SupportedCurrency => {
+  const saved = window.localStorage.getItem('wc_currency') as SupportedCurrency | null;
+  return saved && saved in FX_RATES_TO_AED ? saved : 'AED';
+};
+
+const getUnitSnapshot = (): SupportedUnit => {
+  const saved = window.localStorage.getItem('wc_unit') as SupportedUnit | null;
+  return saved === 'SqFt' || saved === 'SqM' ? saved : 'SqFt';
+};
+
 export const PropertyCard = ({ property }: PropertyCardProps) => {
-  const [currency, setCurrency] = useState<SupportedCurrency>('AED');
-  const [unit, setUnit] = useState<SupportedUnit>('SqFt');
-
-  useEffect(() => {
-    const savedCurr = window.localStorage.getItem('wc_currency') as SupportedCurrency | null;
-    const savedUnit = window.localStorage.getItem('wc_unit') as SupportedUnit | null;
-    if (savedCurr && savedCurr in FX_RATES_TO_AED) setCurrency(savedCurr);
-    if (savedUnit === 'SqFt' || savedUnit === 'SqM') setUnit(savedUnit);
-
-    const handlePrefChange = (e: Event) => {
-      const detail = (e as CustomEvent<{ currency?: SupportedCurrency; unit?: SupportedUnit }>)
-        .detail;
-      if (detail?.currency) setCurrency(detail.currency);
-      if (detail?.unit) setUnit(detail.unit);
-    };
-    window.addEventListener('wc:preferences-change', handlePrefChange);
-    return () => window.removeEventListener('wc:preferences-change', handlePrefChange);
-  }, []);
+  const currency = useSyncExternalStore<SupportedCurrency>(subscribePrefs, getCurrencySnapshot, () => 'AED');
+  const unit = useSyncExternalStore<SupportedUnit>(subscribePrefs, getUnitSnapshot, () => 'SqFt');
 
   const convertedPrice = Math.round(property.price / (FX_RATES_TO_AED[currency] || 1));
   const formattedPrice = new Intl.NumberFormat('en-AE', {

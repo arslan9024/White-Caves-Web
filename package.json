@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run --pool=threads src/i18n/dictionary.test.ts"
   },
   "dependencies": {
     "framer-motion": "^14.13.0",
@@ -28,6 +29,8 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

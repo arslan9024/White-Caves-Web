@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { useTheme } from 'next-themes';
 import { Sun, Moon, Monitor } from 'lucide-react';
 
@@ -9,14 +9,11 @@ interface ThemeToggleProps {
   compact?: boolean;
 }
 
-export function ThemeToggle({ className = '', compact = false }: ThemeToggleProps) {
-  const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
+const emptySubscribe = () => () => {};
 
-  // Avoid hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+export function ThemeToggle({ className = '', compact = false }: ThemeToggleProps) {
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const { theme, setTheme } = useTheme();
 
   if (!mounted) {
     return (

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { WHATSAPP_LINK } from '../../data/nav.data';
 
 export const LuxuryMultiTabSearchBar = () => {

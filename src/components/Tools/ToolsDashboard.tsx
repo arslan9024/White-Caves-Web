@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calculator, TrendingUp, ShieldCheck, Coins } from 'lucide-react';
+import { Calculator, TrendingUp, Coins } from 'lucide-react';
 import { calculateUaeFees, DEFAULT_TOOL_VALUES } from './tools.data';
 
 export const ToolsDashboard = () => {
