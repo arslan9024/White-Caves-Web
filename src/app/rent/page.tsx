@@ -11,11 +11,14 @@ export const instant = false;
 
 interface RentIndexPageProps {
   searchParams: Promise<{
+    q?: string;
     community?: string;
+    propertyType?: string;
     minRent?: string;
     maxRent?: string;
     bedrooms?: string;
     cheques?: string;
+    furnished?: string;
     sort?: string;
   }>;
 }
@@ -35,11 +38,14 @@ export async function generateMetadata({ searchParams }: RentIndexPageProps): Pr
 export default async function RentCatalogPage({ searchParams }: RentIndexPageProps) {
   const sp = await searchParams;
   const filters = {
+    q: sp.q || undefined,
     community: sp.community || undefined,
+    propertyType: sp.propertyType || undefined,
     minRent: sp.minRent ? Number(sp.minRent) : undefined,
     maxRent: sp.maxRent ? Number(sp.maxRent) : undefined,
     bedrooms: sp.bedrooms ? Number(sp.bedrooms) : undefined,
     cheques: sp.cheques ? Number(sp.cheques) : undefined,
+    furnished: sp.furnished !== undefined && sp.furnished !== '' ? sp.furnished === 'true' : undefined,
     sort: sp.sort || undefined,
   };
 
@@ -67,8 +73,21 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
             <form
               method="GET"
               action="/rent"
-              className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-zinc-900/90 p-4 rounded-2xl border border-zinc-800"
+              className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-3 bg-zinc-900/90 p-4 rounded-2xl border border-zinc-800"
             >
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
+                  Keyword / Search
+                </label>
+                <input
+                  type="text"
+                  name="q"
+                  defaultValue={sp.q || ''}
+                  placeholder="e.g. Pool, Garden, Luxury"
+                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white"
+                />
+              </div>
+
               <div>
                 <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
                   Community / Cluster
@@ -77,14 +96,14 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
                   type="text"
                   name="community"
                   defaultValue={sp.community || ''}
-                  placeholder="e.g. DAMAC Hills 2, Camelia"
+                  placeholder="e.g. DAMAC Hills 2"
                   className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white"
                 />
               </div>
 
               <div>
                 <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
-                  Min Annual Rent (AED)
+                  Min Rent (AED)
                 </label>
                 <input
                   type="number"
@@ -97,7 +116,7 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
 
               <div>
                 <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
-                  Max Annual Rent (AED)
+                  Max Rent (AED)
                 </label>
                 <input
                   type="number"
@@ -117,18 +136,18 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
                   defaultValue={sp.bedrooms || ''}
                   className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white"
                 >
-                  <option value="">Any Bedrooms</option>
-                  <option value="1">1 Bedroom</option>
-                  <option value="2">2 Bedrooms</option>
-                  <option value="3">3 Bedrooms</option>
-                  <option value="4">4 Bedrooms</option>
-                  <option value="5">5+ Bedrooms</option>
+                  <option value="">Any Beds</option>
+                  <option value="1">1 Bed</option>
+                  <option value="2">2 Beds</option>
+                  <option value="3">3 Beds</option>
+                  <option value="4">4 Beds</option>
+                  <option value="5">5+ Beds</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
-                  Min Cheques
+                  Cheques
                 </label>
                 <select
                   name="cheques"
@@ -143,16 +162,31 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
                 </select>
               </div>
 
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1">
+                  Furnished
+                </label>
+                <select
+                  name="furnished"
+                  defaultValue={sp.furnished || ''}
+                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white"
+                >
+                  <option value="">Any Status</option>
+                  <option value="true">Furnished</option>
+                  <option value="false">Unfurnished</option>
+                </select>
+              </div>
+
               <div className="flex items-end gap-2">
                 <button
                   type="submit"
-                  className="flex-1 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 transition"
+                  className="flex-1 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-3 transition"
                 >
-                  Filter Rentals
+                  Filter
                 </button>
                 <Link
                   href="/rent"
-                  className="rounded-xl border border-zinc-700 hover:bg-zinc-800 text-zinc-300 text-xs font-semibold py-2.5 px-3 transition"
+                  className="rounded-xl border border-zinc-700 hover:bg-zinc-800 text-zinc-300 text-xs font-semibold py-2.5 px-2.5 transition text-center"
                 >
                   Reset
                 </Link>

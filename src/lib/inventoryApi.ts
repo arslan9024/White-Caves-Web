@@ -100,20 +100,26 @@ export async function fetchVerifiedInventory(options?: {
 }
 
 export async function fetchPublicRentals(filters?: {
+  q?: string;
   community?: string;
+  propertyType?: string;
   minRent?: number;
   maxRent?: number;
   bedrooms?: number;
   cheques?: number;
+  furnished?: boolean;
   sort?: string;
 }): Promise<PublicRentalDto[]> {
   try {
     const qs = new URLSearchParams();
+    if (filters?.q) qs.set('q', filters.q);
     if (filters?.community) qs.set('community', filters.community);
+    if (filters?.propertyType) qs.set('propertyType', filters.propertyType);
     if (filters?.minRent) qs.set('minRent', String(filters.minRent));
     if (filters?.maxRent) qs.set('maxRent', String(filters.maxRent));
     if (filters?.bedrooms) qs.set('bedrooms', String(filters.bedrooms));
     if (filters?.cheques) qs.set('cheques', String(filters.cheques));
+    if (filters?.furnished !== undefined) qs.set('furnished', String(filters.furnished));
     if (filters?.sort) qs.set('sort', filters.sort);
 
     const url = `${SERVER_API_BASE_URL}/api/public/properties/rent${qs.toString() ? `?${qs.toString()}` : ''}`;
@@ -134,16 +140,37 @@ export async function fetchPublicRentals(filters?: {
   }
 
   let list = [...FALLBACK_WEB_RENTALS];
-  if (filters?.community) {
-    const q = filters.community.toLowerCase();
+  if (filters?.q) {
+    const query = filters.q.toLowerCase();
     list = list.filter(
-      p => p.community.toLowerCase().includes(q) || p.subCommunity.toLowerCase().includes(q)
+      p =>
+        p.title.toLowerCase().includes(query) ||
+        p.description.toLowerCase().includes(query) ||
+        p.community.toLowerCase().includes(query) ||
+        p.subCommunity.toLowerCase().includes(query) ||
+        p.location.toLowerCase().includes(query)
     );
+  }
+  if (filters?.community) {
+    const comm = filters.community.toLowerCase();
+    list = list.filter(
+      p => p.community.toLowerCase().includes(comm) || p.subCommunity.toLowerCase().includes(comm)
+    );
+  }
+  if (filters?.propertyType) {
+    list = list.filter(p => p.type.toLowerCase() === filters.propertyType!.toLowerCase());
   }
   if (filters?.minRent) list = list.filter(p => p.annualRentAed >= filters.minRent!);
   if (filters?.maxRent) list = list.filter(p => p.annualRentAed <= filters.maxRent!);
   if (filters?.bedrooms) list = list.filter(p => p.bedrooms === filters.bedrooms!);
   if (filters?.cheques) list = list.filter(p => p.chequesCount >= filters.cheques!);
+  if (filters?.furnished !== undefined) list = list.filter(p => p.furnished === filters.furnished);
+
+  if (filters?.sort === 'price_asc') {
+    list.sort((a, b) => a.annualRentAed - b.annualRentAed);
+  } else if (filters?.sort === 'price_desc') {
+    list.sort((a, b) => b.annualRentAed - a.annualRentAed);
+  }
   return list;
 }
 
