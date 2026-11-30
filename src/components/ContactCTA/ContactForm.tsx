@@ -112,7 +112,7 @@ export const ContactForm = () => {
 
       <button
         type="submit"
-        className="w-full py-3 rounded-md font-semibold text-xs uppercase tracking-wider bg-[#EF4444] text-zinc-900 dark:text-white hover:bg-red-600 shadow-lg shadow-red-600/20 transition mt-2"
+        className="w-full py-3 rounded-md font-semibold text-xs uppercase tracking-wider bg-[#E31E24] text-zinc-900 dark:text-white hover:bg-red-600 shadow-lg shadow-red-600/20 transition mt-2"
       >
         Submit Confidential Inquiry
       </button>

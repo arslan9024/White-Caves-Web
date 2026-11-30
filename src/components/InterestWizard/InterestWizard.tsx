@@ -27,7 +27,7 @@ export const InterestWizard = () => {
     >
       <div className="bg-zinc-100/80 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-10 backdrop-blur-md">
         <div className="max-w-2xl mx-auto text-center space-y-2 mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-[#EF4444] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-[#E31E24] text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Tailored Advisory Portal</span>
           </div>
@@ -51,7 +51,7 @@ export const InterestWizard = () => {
                 onClick={() => handleSelect(opt)}
                 className={`relative text-left p-6 rounded-xl border transition-all duration-200 group flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-red-500/10 border-[#EF4444] shadow-lg shadow-red-500/10 dark:bg-red-950/20'
+                    ? 'bg-red-500/10 border-[#E31E24] shadow-lg shadow-red-500/10 dark:bg-red-950/20'
                     : 'bg-white dark:bg-zinc-950/70 border-zinc-200 dark:border-zinc-800 hover:border-red-500/40 hover:shadow-md'
                 }`}
               >
@@ -60,8 +60,8 @@ export const InterestWizard = () => {
                     <div
                       className={`p-3 rounded-lg transition-colors ${
                         isSelected
-                          ? 'bg-[#EF4444] text-white'
-                          : 'bg-red-500/10 text-[#EF4444] group-hover:bg-[#EF4444] group-hover:text-white'
+                          ? 'bg-[#E31E24] text-white'
+                          : 'bg-red-500/10 text-[#E31E24] group-hover:bg-[#E31E24] group-hover:text-white'
                       }`}
                     >
                       <Icon className="w-6 h-6" />
@@ -74,7 +74,7 @@ export const InterestWizard = () => {
                   <h3 className="text-base font-bold text-zinc-900 dark:text-white mb-1">
                     {opt.label}
                   </h3>
-                  <div className="text-xs font-semibold text-[#EF4444] mb-2 font-mono">
+                  <div className="text-xs font-semibold text-[#E31E24] mb-2 font-mono">
                     {opt.headline}
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -82,7 +82,7 @@ export const InterestWizard = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs font-bold text-zinc-700 dark:text-zinc-300 group-hover:text-[#EF4444] transition-colors">
+                <div className="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between text-xs font-bold text-zinc-700 dark:text-zinc-300 group-hover:text-[#E31E24] transition-colors">
                   <span>{isSelected ? 'Launching...' : 'Continue'}</span>
                   {isSelected ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 animate-pulse" />

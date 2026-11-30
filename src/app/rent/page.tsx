@@ -59,7 +59,7 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
         {/* Hero & Filter Form */}
         <section className="pt-20 pb-12 px-6 lg:px-12 bg-gradient-to-b from-zinc-900 to-zinc-950 text-white border-b border-zinc-800">
           <div className="max-w-7xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#EF4444] mb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E31E24] mb-3">
               <ShieldCheck size={14} /> Dubai Residential Leasing Desk • DLD &amp; Ejari Verified
             </span>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
@@ -180,7 +180,7 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
               <div className="flex items-end gap-2">
                 <button
                   type="submit"
-                  className="flex-1 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-3 transition"
+                  className="flex-1 rounded-xl bg-[#E31E24] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-3 transition"
                 >
                   Filter
                 </button>
@@ -199,7 +199,7 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
               </span>
               <Link
                 href="/rent/damac-hills-2"
-                className="text-[#EF4444] hover:underline font-semibold"
+                className="text-[#E31E24] hover:underline font-semibold"
               >
                 Explore Dedicated DAMAC Hills 2 Cluster Hub &rarr;
               </Link>
@@ -217,7 +217,7 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
               </p>
               <Link
                 href="/rent"
-                className="inline-block mt-5 rounded-xl bg-[#EF4444] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5"
+                className="inline-block mt-5 rounded-xl bg-[#E31E24] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5"
               >
                 View All Available Rentals
               </Link>
@@ -227,11 +227,11 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
               {rentals.map(rental => (
                 <article
                   key={rental.slug}
-                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 overflow-hidden flex flex-col justify-between hover:border-[#EF4444] transition"
+                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 overflow-hidden flex flex-col justify-between hover:border-[#E31E24] transition"
                 >
                   <div className="p-6 space-y-4">
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="px-2.5 py-1 rounded-full bg-[#EF4444]/10 text-[#EF4444] uppercase">
+                      <span className="px-2.5 py-1 rounded-full bg-[#E31E24]/10 text-[#E31E24] uppercase">
                         {rental.subCommunity} • {rental.community}
                       </span>
                       <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -240,17 +240,17 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
                     </div>
 
                     <div>
-                      <Link href={`/rent/${rental.slug}`} className="hover:text-[#EF4444] transition">
+                      <Link href={`/rent/${rental.slug}`} className="hover:text-[#E31E24] transition">
                         <h2 className="text-lg font-black leading-snug">{rental.title}</h2>
                       </Link>
                       <p className="mt-1 flex items-center gap-1 text-xs text-zinc-500">
-                        <MapPin size={13} className="text-[#EF4444]" />
+                        <MapPin size={13} className="text-[#E31E24]" />
                         <span>{rental.location}</span>
                       </p>
                     </div>
 
                     <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800">
-                      <div className="text-2xl font-black font-mono text-[#EF4444]">
+                      <div className="text-2xl font-black font-mono text-[#E31E24]">
                         AED {rental.annualRentAed.toLocaleString()}
                         <span className="text-xs font-sans font-normal text-zinc-500"> / year</span>
                       </div>
@@ -261,13 +261,13 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
 
                     <div className="grid grid-cols-3 gap-2 py-3 border-y border-zinc-100 dark:border-zinc-800 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
                       <span className="flex items-center gap-1.5">
-                        <Bed size={14} className="text-[#EF4444]" /> {rental.bedrooms} Beds
+                        <Bed size={14} className="text-[#E31E24]" /> {rental.bedrooms} Beds
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <Bath size={14} className="text-[#EF4444]" /> {rental.bathrooms} Baths
+                        <Bath size={14} className="text-[#E31E24]" /> {rental.bathrooms} Baths
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <Square size={14} className="text-[#EF4444]" /> {rental.areaSqFt.toLocaleString()} sqft
+                        <Square size={14} className="text-[#E31E24]" /> {rental.areaSqFt.toLocaleString()} sqft
                       </span>
                     </div>
 
@@ -286,7 +286,7 @@ export default async function RentCatalogPage({ searchParams }: RentIndexPagePro
                   <div className="p-6 pt-0 flex gap-2">
                     <Link
                       href={`/rent/${rental.slug}`}
-                      className="flex-1 text-center rounded-xl bg-[#EF4444] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-3 transition"
+                      className="flex-1 text-center rounded-xl bg-[#E31E24] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-3 transition"
                     >
                       View &amp; Request Viewing
                     </Link>

@@ -79,7 +79,7 @@ export function PricingDashboard() {
         <div className="lg:col-span-7 space-y-6">
           <div className="p-8 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-6">
             <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[#EF4444] text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[#E31E24] text-xs font-bold uppercase tracking-wider">
                 <PersonaIcon className="w-3.5 h-3.5" />
                 <span>{currentStructure.badge}</span>
               </div>

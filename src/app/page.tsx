@@ -30,7 +30,7 @@ export default async function Home() {
     fetchPublicRentals(),
   ]);
   return (
-    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#EF4444] selection:text-zinc-900 dark:text-white transition-colors">
+    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#E31E24] selection:text-zinc-900 dark:text-white transition-colors">
       <Navbar />
       <main className="flex-1">
         <HeroSection />
@@ -41,7 +41,7 @@ export default async function Home() {
         <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12 border-b border-zinc-200 dark:border-zinc-800">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#EF4444]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#E31E24]">
                 Live Residential Leasing Pipeline • DLD &amp; Ejari Verified
               </span>
               <h2 className="text-2xl sm:text-3xl font-black mt-1">
@@ -50,7 +50,7 @@ export default async function Home() {
             </div>
             <Link
               href="/rent"
-              className="text-xs font-bold uppercase tracking-wider text-[#EF4444] hover:underline"
+              className="text-xs font-bold uppercase tracking-wider text-[#E31E24] hover:underline"
             >
               View All {availableRentals.length} Available Rentals &rarr;
             </Link>
@@ -95,7 +95,7 @@ export default async function Home() {
             </select>
             <button
               type="submit"
-              className="rounded-xl bg-[#EF4444] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 transition"
+              className="rounded-xl bg-[#E31E24] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 transition"
             >
               Search Rentals
             </button>
@@ -106,18 +106,18 @@ export default async function Home() {
               <Link
                 key={rental.slug}
                 href={`/rent/${rental.slug}`}
-                className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 hover:border-[#EF4444] transition bg-white dark:bg-zinc-900/60 flex flex-col justify-between"
+                className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 hover:border-[#E31E24] transition bg-white dark:bg-zinc-900/60 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-bold mb-2">
-                    <span className="text-[#EF4444] uppercase">
+                    <span className="text-[#E31E24] uppercase">
                       {rental.subCommunity} • {rental.community}
                     </span>
                     <span className="text-emerald-600 dark:text-emerald-400">
                       {rental.chequesCount} Cheques
                     </span>
                   </div>
-                  <h3 className="text-base font-bold group-hover:text-[#EF4444] transition">
+                  <h3 className="text-base font-bold group-hover:text-[#E31E24] transition">
                     {rental.title}
                   </h3>
                   <p className="text-xs text-zinc-500 mt-1">
@@ -125,10 +125,10 @@ export default async function Home() {
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                  <span className="text-lg font-black font-mono text-[#EF4444]">
+                  <span className="text-lg font-black font-mono text-[#E31E24]">
                     AED {rental.annualRentAed.toLocaleString()}/yr
                   </span>
-                  <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300 group-hover:text-[#EF4444]">
+                  <span className="text-xs font-bold text-zinc-600 dark:text-zinc-300 group-hover:text-[#E31E24]">
                     Request Viewing &rarr;
                   </span>
                 </div>

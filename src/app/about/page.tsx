@@ -27,7 +27,7 @@ export default function AboutPage() {
         {/* Hero Header */}
         <header className="pt-20 pb-14 px-6 lg:px-12 bg-gradient-to-b from-zinc-900/60 to-transparent border-b border-zinc-200/80 dark:border-zinc-800/80 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+            <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#E31E24] font-bold">
               <ShieldCheck size={14} /> RERA ORN #12849 · DET License #1388443
             </span>
             <h1 className="text-4xl sm:text-6xl font-black text-zinc-900 dark:text-white tracking-tight mt-3">
@@ -47,11 +47,11 @@ export default function AboutPage() {
                 key={cred.title}
                 className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800"
               >
-                <Award size={20} className="text-[#EF4444] mb-3" />
+                <Award size={20} className="text-[#E31E24] mb-3" />
                 <h2 className="text-sm font-extrabold text-zinc-900 dark:text-white">
                   {cred.title}
                 </h2>
-                <p className="text-xs font-mono font-bold text-[#EF4444] mt-1">
+                <p className="text-xs font-mono font-bold text-[#E31E24] mt-1">
                   {cred.reference}
                 </p>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">
@@ -66,7 +66,7 @@ export default function AboutPage() {
         <section className="px-6 lg:px-12 py-16 bg-zinc-100/40 dark:bg-zinc-900/30 border-y border-zinc-200/80 dark:border-zinc-800/80">
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <span className="text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+              <span className="text-xs uppercase tracking-widest text-[#E31E24] font-bold">
                 Our Doctrine
               </span>
               <h2 className="text-3xl font-extrabold text-zinc-900 dark:text-white mt-2 mb-6">
@@ -90,7 +90,7 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <span className="text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+              <span className="text-xs uppercase tracking-widest text-[#E31E24] font-bold">
                 Corporate Trajectory
               </span>
               <h2 className="text-3xl font-extrabold text-zinc-900 dark:text-white mt-2 mb-6">
@@ -102,7 +102,7 @@ export default function AboutPage() {
                     key={m.year}
                     className="flex items-start gap-4 p-5 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800"
                   >
-                    <span className="px-3 py-1 rounded-lg bg-[#EF4444]/10 border border-[#EF4444]/30 text-[#EF4444] text-xs font-mono font-extrabold shrink-0">
+                    <span className="px-3 py-1 rounded-lg bg-[#E31E24]/10 border border-[#E31E24]/30 text-[#E31E24] text-xs font-mono font-extrabold shrink-0">
                       {m.year}
                     </span>
                     <div>
@@ -125,8 +125,8 @@ export default function AboutPage() {
 
         {/* Bottom CTA */}
         <section className="px-6 lg:px-12 pb-20 max-w-5xl mx-auto text-center">
-          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-900 border border-[#EF4444]/30 text-white">
-            <Building2 size={28} className="text-[#EF4444] mx-auto mb-3" />
+          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-900 border border-[#E31E24]/30 text-white">
+            <Building2 size={28} className="text-[#E31E24] mx-auto mb-3" />
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               Partner With White Caves Real Estate
             </h2>
@@ -136,7 +136,7 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/properties"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold transition"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#E31E24] hover:bg-red-600 text-white text-xs font-bold transition"
               >
                 Explore Portfolio
                 <ArrowUpRight size={14} />

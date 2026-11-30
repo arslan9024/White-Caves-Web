@@ -7,7 +7,7 @@ export const ContactCTA = () => {
     <section id="contact" className="px-6 lg:px-12 py-24 max-w-7xl mx-auto w-full">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
-          <span className="text-xs uppercase tracking-widest text-[#EF4444] font-semibold">
+          <span className="text-xs uppercase tracking-widest text-[#E31E24] font-semibold">
             Confidential Consultation
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-2 leading-tight">
@@ -19,7 +19,7 @@ export const ContactCTA = () => {
 
           <div className="mt-8 space-y-4 text-xs text-zinc-600 dark:text-zinc-300">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[#EF4444]">
+              <div className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[#E31E24]">
                 <Clock size={16} />
               </div>
               <span>Guaranteed 15-minute response SLA for accredited buyers</span>

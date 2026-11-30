@@ -114,7 +114,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/rent"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-[#EF4444] transition"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-[#E31E24] transition"
           >
             <ArrowLeft size={14} /> Back to All Dubai Rentals
           </Link>
@@ -136,7 +136,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
                 className="object-cover"
               />
               <div className="absolute top-4 left-4 flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-[#EF4444] text-white text-xs font-bold uppercase">
+                <span className="px-3 py-1 rounded-full bg-[#E31E24] text-white text-xs font-bold uppercase">
                   For Rent • {rental.status}
                 </span>
                 <span className="px-3 py-1 rounded-full bg-zinc-950/80 text-white text-xs font-semibold">
@@ -166,7 +166,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
 
             {/* Rent & Cheque Breakdown Table */}
             <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#EF4444]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E31E24]">
                 <CreditCard size={15} />
                 <span>Dubai Tenancy Cheque &amp; Ejari Breakdown</span>
               </div>
@@ -185,7 +185,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
                     <div className="text-xs font-bold uppercase">
                       {opt.count} {opt.count === 1 ? 'Cheque' : 'Cheques'}
                     </div>
-                    <div className="text-lg font-black font-mono text-[#EF4444] mt-1">
+                    <div className="text-lg font-black font-mono text-[#E31E24] mt-1">
                       AED {opt.perChequeAed.toLocaleString()}
                     </div>
                     <div className="text-[11px] text-zinc-500 mt-1">
@@ -220,7 +220,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-6 space-y-5">
               <div>
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#EF4444] uppercase">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#E31E24] uppercase">
                   <MapPin size={14} />
                   <span>
                     {rental.subCommunity} • {rental.community}
@@ -235,7 +235,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
                 <span className="text-xs uppercase tracking-wider text-zinc-500">
                   Annual Rental Price
                 </span>
-                <div className="text-3xl sm:text-4xl font-black font-mono text-[#EF4444] mt-1">
+                <div className="text-3xl sm:text-4xl font-black font-mono text-[#E31E24] mt-1">
                   AED {rental.annualRentAed.toLocaleString()}
                   <span className="text-sm font-sans font-normal text-zinc-500"> / year</span>
                 </div>
@@ -288,7 +288,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
               </div>
 
               <div className="flex items-center gap-2 text-[11px] text-zinc-500">
-                <FileText size={13} className="text-[#EF4444] shrink-0" />
+                <FileText size={13} className="text-[#E31E24] shrink-0" />
                 <span>
                   Exact villa/apartment door numbers are shared privately upon confirmed viewing appointment.
                 </span>
@@ -309,13 +309,13 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
                 <Link
                   key={item.slug}
                   href={`/rent/${item.slug}`}
-                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 hover:border-[#EF4444] transition block bg-zinc-50/40 dark:bg-zinc-900/40"
+                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 hover:border-[#E31E24] transition block bg-zinc-50/40 dark:bg-zinc-900/40"
                 >
-                  <span className="text-xs font-bold text-[#EF4444] uppercase">
+                  <span className="text-xs font-bold text-[#E31E24] uppercase">
                     {item.subCommunity} • {item.chequesCount} Cheques
                   </span>
                   <h3 className="text-base font-bold mt-1">{item.title}</h3>
-                  <p className="text-lg font-black font-mono text-[#EF4444] mt-3">
+                  <p className="text-lg font-black font-mono text-[#E31E24] mt-3">
                     AED {item.annualRentAed.toLocaleString()} / yr
                   </p>
                   <p className="text-xs text-zinc-500 mt-1">

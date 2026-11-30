@@ -34,7 +34,7 @@ export const FooterNewsletter = () => {
           />
           <button
             type="submit"
-            className="px-4 py-2 text-xs font-semibold rounded-md bg-[#EF4444] text-zinc-900 dark:text-white hover:bg-red-600 transition"
+            className="px-4 py-2 text-xs font-semibold rounded-md bg-[#E31E24] text-zinc-900 dark:text-white hover:bg-red-600 transition"
           >
             Join
           </button>

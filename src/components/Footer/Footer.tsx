@@ -11,7 +11,7 @@ import {
 
 export const Footer = () => {
   return (
-    <footer className="bg-white dark:bg-zinc-950 border-t-2 border-[#EF4444] pt-16 pb-12 px-6 lg:px-12 text-zinc-500 dark:text-zinc-400 text-xs">
+    <footer className="bg-white dark:bg-zinc-950 border-t-2 border-[#E31E24] pt-16 pb-12 px-6 lg:px-12 text-zinc-500 dark:text-zinc-400 text-xs">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-zinc-200/80 dark:border-zinc-800/80">
         {/* Col 1: Corporate Identity & DLD/RERA Badge */}
         <div>
@@ -21,7 +21,7 @@ export const Footer = () => {
           <p className="leading-relaxed mb-4 text-zinc-500 dark:text-zinc-400">
             Dubai&apos;s premier sovereign luxury real estate agency delivering high-yield secondary market, off-plan, and institutional portfolio acquisitions.
           </p>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/40 border border-red-500/30 text-[#EF4444] text-[11px] font-bold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/40 border border-red-500/30 text-[#E31E24] text-[11px] font-bold">
             <ShieldCheck size={14} /> {FOOTER_OFFICE_CONTACT.reraLicense} · {FOOTER_OFFICE_CONTACT.ornNumber}
           </div>
         </div>
@@ -45,7 +45,7 @@ export const Footer = () => {
             <li>
               <a
                 href={PORTAL_LINK}
-                className="text-[#EF4444] font-semibold hover:underline"
+                className="text-[#E31E24] font-semibold hover:underline"
               >
                 Enterprise Agent CRM Hub →
               </a>
@@ -60,11 +60,11 @@ export const Footer = () => {
           </h4>
           <div className="space-y-3">
             <div className="flex items-start gap-2.5">
-              <MapPin size={15} className="text-[#EF4444] shrink-0 mt-0.5" />
+              <MapPin size={15} className="text-[#E31E24] shrink-0 mt-0.5" />
               <span>{FOOTER_OFFICE_CONTACT.address}</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <Phone size={15} className="text-[#EF4444] shrink-0" />
+              <Phone size={15} className="text-[#E31E24] shrink-0" />
               <a
                 href={FOOTER_OFFICE_CONTACT.phoneHref}
                 className="hover:text-zinc-900 dark:hover:text-white transition"
@@ -73,7 +73,7 @@ export const Footer = () => {
               </a>
             </div>
             <div className="flex items-center gap-2.5">
-              <Mail size={15} className="text-[#EF4444] shrink-0" />
+              <Mail size={15} className="text-[#E31E24] shrink-0" />
               <a
                 href={FOOTER_OFFICE_CONTACT.emailHref}
                 className="hover:text-zinc-900 dark:hover:text-white transition"

@@ -10,7 +10,12 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "test": "vitest run --pool=threads src/i18n/dictionary.test.ts"
+    "test": "vitest run --pool=threads src/i18n/dictionary.test.ts",
+    "aegis:health": "node ../Aegis-Sterling/engines/orchestrator/aegis-engine.ts health",
+    "aegis:compliance": "node ../Aegis-Sterling/engines/orchestrator/compliance-export.js",
+    "check:limits": "node ../Aegis-Sterling/engines/orchestrator/check-12-way-and-file-limits.ts --target .",
+    "aegis:preflight": "npm run typecheck && npm run check:limits",
+    "aegis:limits:all": "node ../Aegis-Sterling/engines/orchestrator/check-12-way-and-file-limits.ts"
   },
   "dependencies": {
     "framer-motion": "^14.13.0",

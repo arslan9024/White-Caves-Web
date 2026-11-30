@@ -70,7 +70,7 @@ export const PropertyDirectory = ({ initialProperties }: PropertyDirectoryProps)
                 key={st}
                 onClick={() => setSelectedStatus(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                  selectedStatus === st ? 'bg-[#EF4444] text-white shadow-sm' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
+                  selectedStatus === st ? 'bg-[#E31E24] text-white shadow-sm' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
                 }`}
               >
                 {st === 'For Rent' ? '🔑 Rent' : st}
@@ -140,7 +140,7 @@ export const PropertyDirectory = ({ initialProperties }: PropertyDirectoryProps)
               setSelectedType('All');
               setSelectedLocation('All');
             }}
-            className="mt-3 px-4 py-2 text-xs font-semibold text-[#EF4444] hover:underline"
+            className="mt-3 px-4 py-2 text-xs font-semibold text-[#E31E24] hover:underline"
           >
             Reset All Filters
           </button>

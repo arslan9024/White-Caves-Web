@@ -92,7 +92,7 @@ export const PropertyCard = ({ property }: PropertyCardProps) => {
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">
-            <MapPin size={13} className="text-[#EF4444]" />
+            <MapPin size={13} className="text-[#E31E24]" />
             <span>{property.location}</span>
           </div>
           <h3 className="font-bold text-base text-zinc-900 dark:text-white group-hover:text-red-400 transition-colors line-clamp-1">
@@ -120,7 +120,7 @@ export const PropertyCard = ({ property }: PropertyCardProps) => {
         <div className="grid grid-cols-2 gap-2">
           <Link
             href={`/properties/${property.id}`}
-            className="text-center py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider border border-zinc-300 dark:border-zinc-700 hover:border-[#EF4444] text-zinc-900 dark:text-white transition-colors"
+            className="text-center py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider border border-zinc-300 dark:border-zinc-700 hover:border-[#E31E24] text-zinc-900 dark:text-white transition-colors"
           >
             View Details
           </Link>
@@ -129,7 +129,7 @@ export const PropertyCard = ({ property }: PropertyCardProps) => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleWhatsAppLeadClick}
-            className="text-center py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-zinc-200 dark:bg-zinc-800 hover:bg-[#EF4444] hover:text-white text-zinc-900 dark:text-white transition-colors"
+            className="text-center py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-zinc-200 dark:bg-zinc-800 hover:bg-[#E31E24] hover:text-white text-zinc-900 dark:text-white transition-colors"
           >
             WhatsApp
           </a>

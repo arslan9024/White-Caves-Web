@@ -23,14 +23,14 @@ export default function PrivacyPolicyPage() {
       <main className="flex-1 py-16 px-6 lg:px-12 max-w-4xl mx-auto w-full">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EF4444] hover:underline mb-6"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E31E24] hover:underline mb-6"
         >
           <ArrowLeft size={14} />
           Back to Sovereign Homepage
         </Link>
 
         <header className="pb-8 mb-10 border-b border-zinc-200 dark:border-zinc-800">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-[#EF4444] text-[11px] font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-[#E31E24] text-[11px] font-bold uppercase tracking-wider mb-3">
             <ShieldCheck size={14} /> UAE PDPL &amp; DLD Data Compliance
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 dark:text-white">

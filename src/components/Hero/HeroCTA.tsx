@@ -7,7 +7,7 @@ export const HeroCTA = () => {
     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
       <Link
         href="#properties"
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md font-semibold text-sm bg-[#EF4444] text-zinc-900 dark:text-white hover:bg-red-600 shadow-xl shadow-red-600/25 transition"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md font-semibold text-sm bg-[#E31E24] text-zinc-900 dark:text-white hover:bg-red-600 shadow-xl shadow-red-600/25 transition"
       >
         <span>Explore Listings</span>
         <ArrowRight size={16} />

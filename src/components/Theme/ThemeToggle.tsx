@@ -32,7 +32,7 @@ export function ThemeToggle({ className = '', compact = false }: ThemeToggleProp
         onClick={() => setTheme(isDark ? 'light' : 'dark')}
         aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
         title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-        className={`inline-flex items-center justify-center w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-200 hover:text-[#EF4444] dark:hover:text-[#EF4444] transition-all shadow-sm ${className}`}
+        className={`inline-flex items-center justify-center w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-200 hover:text-[#E31E24] dark:hover:text-[#E31E24] transition-all shadow-sm ${className}`}
       >
         {isDark ? <Sun size={16} /> : <Moon size={16} />}
       </button>
@@ -64,7 +64,7 @@ export function ThemeToggle({ className = '', compact = false }: ThemeToggleProp
             title={label}
             className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs transition-all ${
               active
-                ? 'bg-[#EF4444] text-white shadow-md shadow-red-500/25'
+                ? 'bg-[#E31E24] text-white shadow-md shadow-red-500/25'
                 : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >

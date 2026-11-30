@@ -13,7 +13,7 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b-2 border-[#EF4444] px-6 lg:px-12 h-[68px] flex items-center justify-between transition-colors shadow-sm">
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b-2 border-[#E31E24] px-6 lg:px-12 h-[68px] flex items-center justify-between transition-colors shadow-sm">
         <BrandLogo variant="ring" />
 
         {/* Desktop Navigation */}
@@ -35,7 +35,7 @@ export const Navbar = () => {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#EF4444] text-zinc-900 dark:text-white hover:bg-red-600 shadow-md shadow-red-500/20 transition"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#E31E24] text-zinc-900 dark:text-white hover:bg-red-600 shadow-md shadow-red-500/20 transition"
           >
             Inquire Now
           </a>

@@ -52,7 +52,7 @@ export const CurrencyUnitBar = ({
         {/* Currency Switcher */}
         <div className="flex items-center gap-2 flex-wrap">
           <span className="flex items-center gap-1.5 font-bold text-zinc-700 dark:text-zinc-300">
-            <Coins className="w-3.5 h-3.5 text-[#EF4444]" />
+            <Coins className="w-3.5 h-3.5 text-[#E31E24]" />
             Valuation Currency:
           </span>
           <div className="flex bg-white dark:bg-zinc-950 p-0.5 rounded-lg border border-zinc-200 dark:border-zinc-800">
@@ -64,7 +64,7 @@ export const CurrencyUnitBar = ({
                 aria-pressed={currency === c}
                 className={`px-2.5 py-1 rounded-md font-semibold transition ${
                   currency === c
-                    ? 'bg-[#EF4444] text-white shadow-sm'
+                    ? 'bg-[#E31E24] text-white shadow-sm'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
@@ -96,7 +96,7 @@ export const CurrencyUnitBar = ({
                 aria-pressed={unit === u}
                 className={`px-2.5 py-1 rounded-md font-semibold transition ${
                   unit === u
-                    ? 'bg-[#EF4444] text-white shadow-sm'
+                    ? 'bg-[#E31E24] text-white shadow-sm'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >

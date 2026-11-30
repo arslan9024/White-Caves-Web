@@ -31,7 +31,7 @@ export const WhatsAppConciergePill = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="concierge-desk-title"
-          className="mb-3 w-80 bg-white/95 dark:bg-zinc-950/95 border border-[#EF4444]/30 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-zinc-900 dark:text-zinc-100 animate-in fade-in slide-in-from-bottom-2 duration-200"
+          className="mb-3 w-80 bg-white/95 dark:bg-zinc-950/95 border border-[#E31E24]/30 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-zinc-900 dark:text-zinc-100 animate-in fade-in slide-in-from-bottom-2 duration-200"
         >
           <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
             <div className="flex items-center gap-2">
@@ -66,9 +66,9 @@ export const WhatsAppConciergePill = () => {
                   key={opt.title}
                   type="button"
                   onClick={() => openWhatsApp(opt.message)}
-                  className="flex items-center gap-3 w-full p-2.5 rounded-xl bg-zinc-100/80 dark:bg-zinc-900/80 hover:bg-red-500/10 border border-zinc-200 dark:border-zinc-800 hover:border-[#EF4444]/40 text-left transition-all group"
+                  className="flex items-center gap-3 w-full p-2.5 rounded-xl bg-zinc-100/80 dark:bg-zinc-900/80 hover:bg-red-500/10 border border-zinc-200 dark:border-zinc-800 hover:border-[#E31E24]/40 text-left transition-all group"
                 >
-                  <div className="p-2 rounded-lg bg-red-500/10 text-[#EF4444] group-hover:bg-[#EF4444] group-hover:text-white transition-colors">
+                  <div className="p-2 rounded-lg bg-red-500/10 text-[#E31E24] group-hover:bg-[#E31E24] group-hover:text-white transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
                   <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-200 group-hover:text-zinc-900 dark:group-hover:text-white">
@@ -98,7 +98,7 @@ export const WhatsAppConciergePill = () => {
         onClick={() => setIsOpen(prev => !prev)}
         aria-expanded={isOpen}
         aria-label="Open luxury property WhatsApp concierge — VIP Concierge"
-        className="flex items-center gap-2.5 bg-gradient-to-r from-red-600 to-[#EF4444] text-white py-3 px-4 rounded-full shadow-2xl shadow-red-500/30 border border-red-400/30 hover:brightness-110 hover:scale-105 active:scale-95 transition-all"
+        className="flex items-center gap-2.5 bg-gradient-to-r from-red-600 to-[#E31E24] text-white py-3 px-4 rounded-full shadow-2xl shadow-red-500/30 border border-red-400/30 hover:brightness-110 hover:scale-105 active:scale-95 transition-all"
       >
         <div className="relative">
           <PhoneCall className="w-5 h-5" />

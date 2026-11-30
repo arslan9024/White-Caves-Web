@@ -40,7 +40,7 @@ export default function DamacHills2RentHubPage() {
       <main className="flex-1">
         <section className="pt-20 pb-14 px-6 lg:px-12 bg-gradient-to-b from-zinc-900 to-zinc-950 text-white border-b border-zinc-800">
           <div className="max-w-6xl mx-auto">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#EF4444] mb-3">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E31E24] mb-3">
               DAMAC Hills 2 Direct Leasing Desk • RERA Verified
             </span>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
@@ -82,10 +82,10 @@ export default function DamacHills2RentHubPage() {
               <Link
                 key={cluster.slug}
                 href={`/rent/damac-hills-2/${cluster.slug}`}
-                className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 hover:border-[#EF4444] transition bg-zinc-50/50 dark:bg-zinc-900/50"
+                className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 hover:border-[#E31E24] transition bg-zinc-50/50 dark:bg-zinc-900/50"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-bold group-hover:text-[#EF4444] transition">
+                  <h3 className="text-lg font-bold group-hover:text-[#E31E24] transition">
                     {cluster.name}
                   </h3>
                   <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -112,7 +112,7 @@ export default function DamacHills2RentHubPage() {
               >
                 <div className="p-5 flex-1 flex flex-col">
                   <div className="flex items-center justify-between text-xs font-semibold mb-2">
-                    <span className="text-[#EF4444] uppercase">{prop.cluster || 'DAMAC Hills 2'}</span>
+                    <span className="text-[#E31E24] uppercase">{prop.cluster || 'DAMAC Hills 2'}</span>
                     <span className="text-emerald-600 dark:text-emerald-400">
                       {prop.cheques ? `${prop.cheques} Cheques` : 'Flexible Cheques'}
                     </span>

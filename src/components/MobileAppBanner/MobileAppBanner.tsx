@@ -19,7 +19,7 @@ export const MobileAppBanner = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Text & Features */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-[#EF4444] text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-[#E31E24] text-xs font-bold uppercase tracking-wider">
               <Smartphone className="w-3.5 h-3.5" />
               <span>iOS & Android Companion App</span>
             </div>
@@ -36,7 +36,7 @@ export const MobileAppBanner = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {APP_FEATURES.map((feat, i) => (
                 <div key={i} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#EF4444] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#E31E24] mt-0.5 flex-shrink-0" />
                   <div>
                     <h3 className="text-xs font-bold text-zinc-200">{feat.title}</h3>
                     <p className="text-[11px] text-zinc-400">{feat.desc}</p>
@@ -70,7 +70,7 @@ export const MobileAppBanner = () => {
               </a>
 
               <div className="flex items-center gap-2 pl-2 border-l border-zinc-800 text-zinc-400 text-xs">
-                <QrCode className="w-8 h-8 text-[#EF4444]" />
+                <QrCode className="w-8 h-8 text-[#E31E24]" />
                 <div className="text-[10px] leading-tight text-zinc-400">
                   <span className="font-bold text-zinc-200">Scan to Install</span>
                   <br />iOS & Android Instant Link
@@ -87,7 +87,7 @@ export const MobileAppBanner = () => {
               {/* Screen Mockup Content */}
               <div className="mt-6 flex-1 rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-3 flex flex-col justify-between">
                 <div>
-                  <div className="text-[10px] font-mono text-[#EF4444] font-bold uppercase tracking-widest">
+                  <div className="text-[10px] font-mono text-[#E31E24] font-bold uppercase tracking-widest">
                     WHITE CAVES MOBILE
                   </div>
                   <div className="text-xs font-bold text-white mt-1">
@@ -107,7 +107,7 @@ export const MobileAppBanner = () => {
                     <div className="text-[9px] text-zinc-400">Estimated Yield</div>
                     <div className="text-xs font-extrabold text-white">7.8% Net ROI</div>
                   </div>
-                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-[#EF4444] text-white">
+                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-[#E31E24] text-white">
                     Verified
                   </span>
                 </div>

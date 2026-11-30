@@ -26,7 +26,7 @@ export default function ServicesPage() {
         {/* Hero Header */}
         <header className="pt-20 pb-14 px-6 lg:px-12 bg-gradient-to-b from-zinc-900/60 to-transparent border-b border-zinc-200/80 dark:border-zinc-800/80 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+            <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#E31E24] font-bold">
               <ShieldCheck size={14} /> Full-Spectrum DLD &amp; RERA Advisory
             </span>
             <h1 className="text-4xl sm:text-6xl font-black text-zinc-900 dark:text-white tracking-tight mt-3">
@@ -44,16 +44,16 @@ export default function ServicesPage() {
             {BROKERAGE_SERVICES.map((svc) => (
               <div
                 key={svc.id}
-                className="flex flex-col justify-between p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 hover:border-[#EF4444]/50 transition-all shadow-lg"
+                className="flex flex-col justify-between p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 hover:border-[#E31E24]/50 transition-all shadow-lg"
               >
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#EF4444]/10 border border-[#EF4444]/30 text-[#EF4444] text-[10px] font-extrabold uppercase tracking-wider mb-4">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#E31E24]/10 border border-[#E31E24]/30 text-[#E31E24] text-[10px] font-extrabold uppercase tracking-wider mb-4">
                     {svc.badge}
                   </span>
                   <h2 className="text-xl font-extrabold text-zinc-900 dark:text-white">
                     {svc.title}
                   </h2>
-                  <p className="text-xs font-semibold text-[#EF4444] mt-1 mb-5">
+                  <p className="text-xs font-semibold text-[#E31E24] mt-1 mb-5">
                     {svc.subtitle}
                   </p>
 
@@ -64,7 +64,7 @@ export default function ServicesPage() {
                     <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300">
                       {svc.subServices.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <CheckCircle2 size={14} className="text-[#EF4444] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={14} className="text-[#E31E24] shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -88,7 +88,7 @@ export default function ServicesPage() {
 
                 <Link
                   href={svc.ctaHref}
-                  className="inline-flex items-center justify-center gap-1.5 w-full py-3 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold transition"
+                  className="inline-flex items-center justify-center gap-1.5 w-full py-3 rounded-xl bg-[#E31E24] hover:bg-red-600 text-white text-xs font-bold transition"
                 >
                   Explore Service Mandate
                   <ArrowUpRight size={14} />
@@ -102,7 +102,7 @@ export default function ServicesPage() {
         <section className="px-6 lg:px-12 py-16 bg-zinc-100/40 dark:bg-zinc-900/30 border-y border-zinc-200/80 dark:border-zinc-800/80">
           <div className="max-w-7xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+              <span className="text-xs uppercase tracking-widest text-[#E31E24] font-bold">
                 Transaction Lifecycle
               </span>
               <h2 className="text-3xl font-extrabold text-zinc-900 dark:text-white mt-2">
@@ -116,7 +116,7 @@ export default function ServicesPage() {
                   key={s.step}
                   className="p-6 rounded-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800"
                 >
-                  <span className="text-xs font-mono font-extrabold px-2.5 py-1 rounded-lg bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/20">
+                  <span className="text-xs font-mono font-extrabold px-2.5 py-1 rounded-lg bg-[#E31E24]/10 text-[#E31E24] border border-[#E31E24]/20">
                     Stage {s.step}
                   </span>
                   <h3 className="text-base font-bold text-zinc-900 dark:text-white mt-4">
@@ -134,7 +134,7 @@ export default function ServicesPage() {
         {/* Prime Dubai Yield Benchmarks */}
         <section className="px-6 lg:px-12 py-16 max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+            <span className="text-xs uppercase tracking-widest text-[#E31E24] font-bold">
               2026 Market Telemetry
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white mt-2">
@@ -147,10 +147,10 @@ export default function ServicesPage() {
               <Link
                 key={area.community}
                 href={`/properties?community=${area.communitySlug}`}
-                className="group p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-[#EF4444]/60 transition"
+                className="group p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 hover:border-[#E31E24]/60 transition"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-[#EF4444] transition-colors">
+                  <span className="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-[#E31E24] transition-colors">
                     {area.community}
                   </span>
                   <TrendingUp size={16} className="text-emerald-500" />

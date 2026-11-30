@@ -9,7 +9,7 @@ export const PropertyGrid = ({ properties }: PropertyGridProps) => {
   return (
     <section id="properties" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto w-full">
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <span className="text-xs uppercase tracking-widest text-[#EF4444] font-semibold">
+        <span className="text-xs uppercase tracking-widest text-[#E31E24] font-semibold">
           Curated Portfolios
         </span>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-2">

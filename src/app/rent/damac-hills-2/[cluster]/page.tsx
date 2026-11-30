@@ -70,7 +70,7 @@ export default async function Dh2ClusterRentPage({ params }: ClusterPageProps) {
                 DAMAC Hills 2 Rentals
               </Link>
               <span>/</span>
-              <span className="text-[#EF4444] font-semibold">{info.name}</span>
+              <span className="text-[#E31E24] font-semibold">{info.name}</span>
             </nav>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight">
               {info.name}, DAMAC Hills 2 — Villas &amp; Townhouses for Rent
@@ -138,7 +138,7 @@ export default async function Dh2ClusterRentPage({ params }: ClusterPageProps) {
                   className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 bg-white dark:bg-zinc-900"
                 >
                   <div className="flex items-center justify-between text-xs font-semibold mb-2">
-                    <span className="text-[#EF4444]">{info.name} • RERA Verified</span>
+                    <span className="text-[#E31E24]">{info.name} • RERA Verified</span>
                     <span className="text-emerald-600 dark:text-emerald-400">
                       {prop.cheques ? `${prop.cheques} Cheques` : info.chequeNorms}
                     </span>
@@ -201,7 +201,7 @@ export default async function Dh2ClusterRentPage({ params }: ClusterPageProps) {
                 <Link
                   key={c.slug}
                   href={`/rent/damac-hills-2/${c.slug}`}
-                  className="rounded-full border border-zinc-300 dark:border-zinc-700 px-4 py-1.5 text-xs font-semibold hover:border-[#EF4444] hover:text-[#EF4444] transition"
+                  className="rounded-full border border-zinc-300 dark:border-zinc-700 px-4 py-1.5 text-xs font-semibold hover:border-[#E31E24] hover:text-[#E31E24] transition"
                 >
                   {c.name} Rentals
                 </Link>

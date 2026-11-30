@@ -30,9 +30,9 @@ export const DamacHills2ClusterBadge = ({
     <div
       role="region"
       aria-label="DAMAC Hills 2 Cluster Market Pulse"
-      className={`inline-flex flex-wrap items-center gap-3 p-1.5 pr-3 rounded-2xl bg-zinc-900/90 border border-zinc-700/70 backdrop-blur-xl shadow-xl hover:border-[#EF4444]/50 transition-all ${className}`}
+      className={`inline-flex flex-wrap items-center gap-3 p-1.5 pr-3 rounded-2xl bg-zinc-900/90 border border-zinc-700/70 backdrop-blur-xl shadow-xl hover:border-[#E31E24]/50 transition-all ${className}`}
     >
-      <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-gradient-to-r from-[#EF4444] to-rose-600 text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-red-600/30">
+      <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-gradient-to-r from-[#E31E24] to-rose-600 text-white text-[11px] font-black uppercase tracking-wider shadow-md shadow-red-600/30">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />

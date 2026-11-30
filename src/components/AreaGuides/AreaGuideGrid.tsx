@@ -6,7 +6,7 @@ import { COMMUNITIES, communityHref } from './areaGuides.data';
 export const AreaGuideGrid = () => (
   <section id="communities" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto w-full">
     <div className="text-center max-w-2xl mx-auto mb-14">
-      <span className="text-xs uppercase tracking-widest text-[#EF4444] font-semibold">
+      <span className="text-xs uppercase tracking-widest text-[#E31E24] font-semibold">
         Master Communities
       </span>
       <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-2">
@@ -24,7 +24,7 @@ export const AreaGuideGrid = () => (
           <Link
             href={communityHref(c)}
             aria-label={`Browse properties in ${c.name}`}
-            className="group relative h-full rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#EF4444]/50 transition-all flex flex-col justify-between"
+            className="group relative h-full rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#E31E24]/50 transition-all flex flex-col justify-between"
           >
             <div className="relative h-48 w-full overflow-hidden bg-white dark:bg-zinc-950">
               {c.badge && (
@@ -44,11 +44,11 @@ export const AreaGuideGrid = () => (
 
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 className="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-[#EF4444] transition-colors flex items-center justify-between">
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-white group-hover:text-[#E31E24] transition-colors flex items-center justify-between">
                   <span>{c.name}</span>
                   <ArrowUpRight
                     size={16}
-                    className="text-zinc-500 group-hover:text-[#EF4444] transition-colors"
+                    className="text-zinc-500 group-hover:text-[#E31E24] transition-colors"
                   />
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">

@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#EF4444] selection:text-white">
+    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#E31E24] selection:text-white">
       <Navbar />
 
       <main className="flex-1">
         <header className="pt-24 pb-12 px-6 lg:px-12 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-gradient-to-b from-zinc-50 to-transparent dark:from-zinc-900/60 dark:to-transparent text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#EF4444]/10 border border-[#EF4444]/30 text-[#EF4444] text-xs font-bold uppercase tracking-widest mb-4">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#E31E24]/10 border border-[#E31E24]/30 text-[#E31E24] text-xs font-bold uppercase tracking-widest mb-4">
               RERA Regulated Brokerage • Transparent Advisory
             </span>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-zinc-900 dark:text-white">

@@ -22,7 +22,7 @@ export const LuxuryMultiTabSearchBar = () => {
           type="button"
           onClick={() => setActiveTab('buy')}
           className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition ${
-            activeTab === 'buy' ? 'bg-[#EF4444] text-zinc-900 dark:text-white shadow-md' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
+            activeTab === 'buy' ? 'bg-[#E31E24] text-zinc-900 dark:text-white shadow-md' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
           }`}
         >
           Buy Properties
@@ -31,7 +31,7 @@ export const LuxuryMultiTabSearchBar = () => {
           type="button"
           onClick={() => setActiveTab('rent')}
           className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition ${
-            activeTab === 'rent' ? 'bg-[#EF4444] text-zinc-900 dark:text-white shadow-md' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
+            activeTab === 'rent' ? 'bg-[#E31E24] text-zinc-900 dark:text-white shadow-md' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
           }`}
         >
           Rent Luxury
@@ -40,7 +40,7 @@ export const LuxuryMultiTabSearchBar = () => {
           type="button"
           onClick={() => setActiveTab('offplan')}
           className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition ${
-            activeTab === 'offplan' ? 'bg-[#EF4444] text-zinc-900 dark:text-white shadow-md' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
+            activeTab === 'offplan' ? 'bg-[#E31E24] text-zinc-900 dark:text-white shadow-md' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:text-white'
           }`}
         >
           Off-Plan Projects
@@ -90,7 +90,7 @@ export const LuxuryMultiTabSearchBar = () => {
           <button
             type="button"
             onClick={handleSearch}
-            className="w-full py-3 sm:mt-4 rounded-lg bg-[#EF4444] hover:bg-red-600 text-zinc-900 dark:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-red-600/20 transition"
+            className="w-full py-3 sm:mt-4 rounded-lg bg-[#E31E24] hover:bg-red-600 text-zinc-900 dark:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-red-600/20 transition"
           >
             <Search size={15} />
             <span>Search Portfolio</span>

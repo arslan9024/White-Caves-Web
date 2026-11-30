@@ -11,7 +11,7 @@ export const StatsBanner = ({ stats }: StatsBannerProps) => {
     <section id="stats" className="w-full bg-zinc-100/40 dark:bg-zinc-900/40 border-y border-zinc-200/80 dark:border-zinc-800/80 py-12 px-6 lg:px-12 my-12">
       <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8">
         <div className="flex items-center gap-4">
-          <div className="p-3 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[#EF4444]">
+          <div className="p-3 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[#E31E24]">
             <Building2 size={24} />
           </div>
           <div>

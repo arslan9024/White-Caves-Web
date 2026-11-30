@@ -22,7 +22,7 @@ export default function CareersPage() {
         {/* Hero Header */}
         <header className="pt-20 pb-14 px-6 lg:px-12 bg-gradient-to-b from-zinc-900/60 to-transparent border-b border-zinc-200/80 dark:border-zinc-800/80 text-center">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+            <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#E31E24] font-bold">
               <Sparkles size={14} /> Executive Broker &amp; AI Engineering Recruitment
             </span>
             <h1 className="text-4xl sm:text-6xl font-black text-zinc-900 dark:text-white tracking-tight mt-3">
@@ -37,7 +37,7 @@ export default function CareersPage() {
         {/* 12 Locked Corporate Directorates & 108 Division Manager Positions */}
         <section className="px-6 lg:px-12 py-14 max-w-7xl mx-auto border-b border-zinc-200 dark:border-zinc-800">
           <div className="mb-8">
-            <span className="text-xs uppercase tracking-widest text-[#EF4444] font-bold">
+            <span className="text-xs uppercase tracking-widest text-[#E31E24] font-bold">
               Bhakti 1-12-108 Executive Leadership Track
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white mt-1">
@@ -56,7 +56,7 @@ export default function CareersPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between text-[11px] font-bold mb-2">
-                      <span className="px-2 py-0.5 rounded bg-[#EF4444]/10 text-[#EF4444] font-mono">
+                      <span className="px-2 py-0.5 rounded bg-[#E31E24]/10 text-[#E31E24] font-mono">
                         {dir.deptCode} · {dir.dirCode}
                       </span>
                       <span className="text-zinc-500">
@@ -79,7 +79,7 @@ export default function CareersPage() {
                     href={`${WHATSAPP_LINK}?text=${applyMsg}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#E31E24] hover:bg-red-600 text-white text-xs font-bold transition"
                   >
                     <MessageCircle size={13} /> Apply for Directorate
                   </a>
@@ -103,7 +103,7 @@ export default function CareersPage() {
                 <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-zinc-200 dark:border-zinc-800">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className="px-3 py-1 rounded-full bg-[#EF4444]/10 border border-[#EF4444]/30 text-[#EF4444] text-[11px] font-extrabold uppercase">
+                      <span className="px-3 py-1 rounded-full bg-[#E31E24]/10 border border-[#E31E24]/30 text-[#E31E24] text-[11px] font-extrabold uppercase">
                         {job.department}
                       </span>
                       <span className="px-3 py-1 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-[11px] font-bold">
@@ -122,7 +122,7 @@ export default function CareersPage() {
                     href={`${WHATSAPP_LINK}?text=${applyMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold transition shadow-lg shadow-red-600/20"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E31E24] hover:bg-red-600 text-white text-xs font-bold transition shadow-lg shadow-red-600/20"
                   >
                     <MessageCircle size={15} />
                     Fast-Track Apply via WhatsApp
@@ -135,13 +135,13 @@ export default function CareersPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                   <div>
-                    <h3 className="text-xs uppercase tracking-wider font-extrabold text-[#EF4444] mb-3">
+                    <h3 className="text-xs uppercase tracking-wider font-extrabold text-[#E31E24] mb-3">
                       Key Responsibilities
                     </h3>
                     <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300">
                       {job.responsibilities.map((r) => (
                         <li key={r} className="flex items-start gap-2">
-                          <Briefcase size={13} className="text-[#EF4444] shrink-0 mt-0.5" />
+                          <Briefcase size={13} className="text-[#E31E24] shrink-0 mt-0.5" />
                           <span>{r}</span>
                         </li>
                       ))}
@@ -149,7 +149,7 @@ export default function CareersPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-xs uppercase tracking-wider font-extrabold text-[#EF4444] mb-3">
+                    <h3 className="text-xs uppercase tracking-wider font-extrabold text-[#E31E24] mb-3">
                       Candidate Requirements
                     </h3>
                     <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300">
@@ -163,7 +163,7 @@ export default function CareersPage() {
                   </div>
 
                   <div>
-                    <h3 className="text-xs uppercase tracking-wider font-extrabold text-[#EF4444] mb-3">
+                    <h3 className="text-xs uppercase tracking-wider font-extrabold text-[#E31E24] mb-3">
                       Sovereign Perks &amp; Visa
                     </h3>
                     <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-300">

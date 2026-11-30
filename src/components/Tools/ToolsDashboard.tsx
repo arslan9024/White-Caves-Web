@@ -40,7 +40,7 @@ export const ToolsDashboard = () => {
   return (
     <section id="tools" className="px-6 lg:px-12 py-20 max-w-7xl mx-auto w-full transition-colors">
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-500/10 text-[#EF4444] font-extrabold text-xs uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-500/10 text-[#E31E24] font-extrabold text-xs uppercase tracking-wider mb-3">
           <Coins className="w-3.5 h-3.5" />
           <span>Statutory FinTech &amp; Yield Modeler</span>
         </div>
@@ -57,7 +57,7 @@ export const ToolsDashboard = () => {
         <div className="p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-none flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2.5 mb-6 text-zinc-900 dark:text-white font-bold text-lg">
-              <TrendingUp className="text-[#EF4444]" size={20} />
+              <TrendingUp className="text-[#E31E24]" size={20} />
               <h3>Rental Yield &amp; Cap Rate Modeler</h3>
             </div>
 
@@ -65,7 +65,7 @@ export const ToolsDashboard = () => {
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-2 text-zinc-600 dark:text-zinc-300">
                   <span>Asset Purchase Price</span>
-                  <span className="text-[#EF4444] font-mono font-bold text-sm">{formatAED(propertyPrice)}</span>
+                  <span className="text-[#E31E24] font-mono font-bold text-sm">{formatAED(propertyPrice)}</span>
                 </div>
                 <input
                   type="range"
@@ -74,14 +74,14 @@ export const ToolsDashboard = () => {
                   step="250000"
                   value={propertyPrice}
                   onChange={e => setPropertyPrice(Number(e.target.value))}
-                  className="w-full accent-[#EF4444] cursor-pointer"
+                  className="w-full accent-[#E31E24] cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-2 text-zinc-600 dark:text-zinc-300">
                   <span>Estimated Annual Rent</span>
-                  <span className="text-[#EF4444] font-mono font-bold text-sm">{formatAED(annualRent)}</span>
+                  <span className="text-[#E31E24] font-mono font-bold text-sm">{formatAED(annualRent)}</span>
                 </div>
                 <input
                   type="range"
@@ -90,7 +90,7 @@ export const ToolsDashboard = () => {
                   step="20000"
                   value={annualRent}
                   onChange={e => setAnnualRent(Number(e.target.value))}
-                  className="w-full accent-[#EF4444] cursor-pointer"
+                  className="w-full accent-[#E31E24] cursor-pointer"
                 />
               </div>
 
@@ -106,7 +106,7 @@ export const ToolsDashboard = () => {
                   step="1"
                   value={maintenancePct}
                   onChange={e => setMaintenancePct(Number(e.target.value))}
-                  className="w-full accent-[#EF4444] cursor-pointer"
+                  className="w-full accent-[#E31E24] cursor-pointer"
                 />
               </div>
             </div>
@@ -128,7 +128,7 @@ export const ToolsDashboard = () => {
         <div className="p-8 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl shadow-zinc-200/50 dark:shadow-none flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2.5 mb-6 text-zinc-900 dark:text-white font-bold text-lg">
-              <Calculator className="text-[#EF4444]" size={20} />
+              <Calculator className="text-[#E31E24]" size={20} />
               <h3>UAE Mortgage &amp; Cash-to-Close Engine</h3>
             </div>
 
@@ -136,7 +136,7 @@ export const ToolsDashboard = () => {
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-2 text-zinc-600 dark:text-zinc-300">
                   <span>Down Payment ({downPaymentPct}%)</span>
-                  <span className="text-[#EF4444] font-mono font-bold text-sm">{formatAED(downPaymentAED)}</span>
+                  <span className="text-[#E31E24] font-mono font-bold text-sm">{formatAED(downPaymentAED)}</span>
                 </div>
                 <input
                   type="range"
@@ -145,7 +145,7 @@ export const ToolsDashboard = () => {
                   step="5"
                   value={downPaymentPct}
                   onChange={e => setDownPaymentPct(Number(e.target.value))}
-                  className="w-full accent-[#EF4444] cursor-pointer"
+                  className="w-full accent-[#E31E24] cursor-pointer"
                 />
               </div>
 
@@ -162,7 +162,7 @@ export const ToolsDashboard = () => {
                     step="0.1"
                     value={interestRate}
                     onChange={e => setInterestRate(Number(e.target.value))}
-                    className="w-full accent-[#EF4444] cursor-pointer"
+                    className="w-full accent-[#E31E24] cursor-pointer"
                   />
                 </div>
                 <div>
@@ -177,7 +177,7 @@ export const ToolsDashboard = () => {
                     step="5"
                     value={loanTenureYears}
                     onChange={e => setLoanTenureYears(Number(e.target.value))}
-                    className="w-full accent-[#EF4444] cursor-pointer"
+                    className="w-full accent-[#E31E24] cursor-pointer"
                   />
                 </div>
               </div>
@@ -194,7 +194,7 @@ export const ToolsDashboard = () => {
                 </div>
                 <div className="flex justify-between text-zinc-500 dark:text-zinc-400 border-t border-zinc-200 dark:border-zinc-800 pt-2 font-bold text-zinc-800 dark:text-zinc-200">
                   <span>Total Cash Required at Close:</span>
-                  <span className="text-[#EF4444] font-mono">{formatAED(fees.totalInitialCashRequired)}</span>
+                  <span className="text-[#E31E24] font-mono">{formatAED(fees.totalInitialCashRequired)}</span>
                 </div>
               </div>
             </div>
@@ -205,7 +205,7 @@ export const ToolsDashboard = () => {
               <span className="text-xs text-zinc-600 dark:text-zinc-400 font-semibold block">Estimated Monthly Mortgage</span>
               <span className="text-xs text-zinc-500">Principal + Bank Profit</span>
             </div>
-            <span className="text-2xl font-black text-[#EF4444] font-mono">{formatAED(monthlyMortgage)} / mo</span>
+            <span className="text-2xl font-black text-[#E31E24] font-mono">{formatAED(monthlyMortgage)} / mo</span>
           </div>
         </div>
       </div>

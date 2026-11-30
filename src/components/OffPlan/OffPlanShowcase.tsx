@@ -45,7 +45,7 @@ export const OffPlanShowcase = ({ projects }: OffPlanShowcaseProps) => {
           {/* Details Block */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#EF4444] uppercase tracking-wider mb-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#E31E24] uppercase tracking-wider mb-2">
                 <Building size={14} />
                 <span>{project.developer}</span>
               </div>
@@ -60,7 +60,7 @@ export const OffPlanShowcase = ({ projects }: OffPlanShowcaseProps) => {
               <div className="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
                 <span className="text-[10px] uppercase font-bold text-zinc-500 block">Anticipated Handover</span>
                 <span className="font-semibold text-zinc-900 dark:text-white mt-0.5 block flex items-center gap-1.5">
-                  <Calendar size={13} className="text-[#EF4444]" />
+                  <Calendar size={13} className="text-[#E31E24]" />
                   {project.handoverDate}
                 </span>
               </div>
@@ -88,7 +88,7 @@ export const OffPlanShowcase = ({ projects }: OffPlanShowcaseProps) => {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#EF4444] hover:bg-red-600 text-zinc-900 dark:text-white text-center shadow-lg shadow-red-600/20 transition flex items-center justify-center gap-2"
+                className="flex-1 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#E31E24] hover:bg-red-600 text-zinc-900 dark:text-white text-center shadow-lg shadow-red-600/20 transition flex items-center justify-center gap-2"
               >
                 <span>Request Floor Plans</span>
                 <ArrowRight size={14} />

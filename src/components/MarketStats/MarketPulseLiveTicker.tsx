@@ -24,8 +24,8 @@ export const MarketPulseLiveTicker = ({
     >
       {/* Live Badge */}
       <div className="flex-shrink-0 px-4 h-full flex items-center gap-2 bg-red-500/10 border-r border-red-500/20 z-10">
-        <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-ping" />
-        <span className="text-[10px] font-extrabold tracking-wider text-[#EF4444]">LIVE DLD</span>
+        <span className="w-2 h-2 rounded-full bg-[#E31E24] animate-ping" />
+        <span className="text-[10px] font-extrabold tracking-wider text-[#E31E24]">LIVE DLD</span>
       </div>
 
       {/* Marquee Track */}

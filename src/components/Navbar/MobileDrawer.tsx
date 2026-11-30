@@ -45,7 +45,7 @@ export const MobileDrawer = ({ isOpen, onClose, links }: MobileDrawerProps) => {
             key={link.label}
             href={link.href}
             onClick={onClose}
-            className="text-lg font-medium text-zinc-700 dark:text-zinc-300 hover:text-[#EF4444] transition-colors"
+            className="text-lg font-medium text-zinc-700 dark:text-zinc-300 hover:text-[#E31E24] transition-colors"
           >
             {link.label}
           </Link>
@@ -65,7 +65,7 @@ export const MobileDrawer = ({ isOpen, onClose, links }: MobileDrawerProps) => {
           href={WHATSAPP_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full text-center py-3 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#EF4444] text-zinc-900 dark:text-white hover:bg-red-600 shadow-md shadow-red-500/20"
+          className="w-full text-center py-3 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#E31E24] text-zinc-900 dark:text-white hover:bg-red-600 shadow-md shadow-red-500/20"
         >
           Inquire via WhatsApp
         </a>

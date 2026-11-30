@@ -66,9 +66,9 @@ export const QuickSearchModal = () => {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open Quick Property Search (Ctrl+K)"
-          className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-zinc-950/90 border border-zinc-200 dark:border-zinc-800 hover:border-[#EF4444]/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white text-xs shadow-xl backdrop-blur-md transition"
+          className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-zinc-950/90 border border-zinc-200 dark:border-zinc-800 hover:border-[#E31E24]/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white text-xs shadow-xl backdrop-blur-md transition"
         >
-          <Search size={14} className="text-[#EF4444]" />
+          <Search size={14} className="text-[#E31E24]" />
           <span className="font-semibold">Quick Search</span>
           <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
             Ctrl K
@@ -87,13 +87,13 @@ export const QuickSearchModal = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-[#EF4444]/30 rounded-3xl p-6 shadow-2xl shadow-red-500/10 text-zinc-900 dark:text-zinc-100"
+            className="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-[#E31E24]/30 rounded-3xl p-6 shadow-2xl shadow-red-500/10 text-zinc-900 dark:text-zinc-100"
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800">
               <div>
                 <h3 className="text-lg font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
-                  <Search size={18} className="text-[#EF4444]" />
+                  <Search size={18} className="text-[#E31E24]" />
                   Luxury Property Omni-Search
                 </h3>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
@@ -112,7 +112,7 @@ export const QuickSearchModal = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close search dialog"
-                className="p-2 rounded-full border border-zinc-200 dark:border-zinc-700 hover:border-[#EF4444] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+                className="p-2 rounded-full border border-zinc-200 dark:border-zinc-700 hover:border-[#E31E24] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
               >
                 <X size={16} />
               </button>
@@ -133,12 +133,12 @@ export const QuickSearchModal = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search by community, villa name, penthouse, or RERA permit ID..."
-                  className="w-full pl-4 pr-24 py-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:outline-none focus:border-[#EF4444] focus:ring-1 focus:ring-[#EF4444] shadow-inner"
+                  className="w-full pl-4 pr-24 py-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 text-sm focus:outline-none focus:border-[#E31E24] focus:ring-1 focus:ring-[#E31E24] shadow-inner"
                 />
                 <button
                   type="submit"
                   aria-label="Execute property search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#EF4444] text-white text-xs font-bold hover:bg-red-600 transition"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#E31E24] text-white text-xs font-bold hover:bg-red-600 transition"
                 >
                   Search
                   <ArrowRight size={14} />
@@ -148,7 +148,7 @@ export const QuickSearchModal = () => {
 
             {/* Popular Luxury Destinations */}
             <div className="mt-5">
-              <span className="text-[11px] uppercase font-bold tracking-wider text-[#EF4444] block mb-2.5">
+              <span className="text-[11px] uppercase font-bold tracking-wider text-[#E31E24] block mb-2.5">
                 Popular Luxury Destinations
               </span>
               <div className="flex flex-wrap gap-2">
@@ -157,7 +157,7 @@ export const QuickSearchModal = () => {
                     key={dest.label}
                     type="button"
                     onClick={() => handleInventorySearch(dest.query, dest.communitySlug)}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-[#EF4444] hover:border-[#EF4444] hover:text-white transition-all duration-200"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-[#E31E24] hover:border-[#E31E24] hover:text-white transition-all duration-200"
                   >
                     {dest.label}
                   </button>

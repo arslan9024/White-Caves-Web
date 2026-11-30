@@ -102,7 +102,7 @@ export function ViewingRequestForm({ rental }: ViewingRequestFormProps) {
     >
       <div className="flex items-center justify-between">
         <h3 className="text-base font-black flex items-center gap-2">
-          <Calendar size={16} className="text-[#EF4444]" />
+          <Calendar size={16} className="text-[#E31E24]" />
           <span>Request Private Viewing &amp; Ejari Reservation</span>
         </h3>
         <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
@@ -187,7 +187,7 @@ export function ViewingRequestForm({ rental }: ViewingRequestFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 rounded-xl bg-[#EF4444] hover:bg-red-600 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
+        className="w-full py-3.5 rounded-xl bg-[#E31E24] hover:bg-red-600 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition"
       >
         <Send size={14} />
         <span>{isSubmitting ? 'Registering Viewing Request...' : 'Submit Viewing Request & Notify Linda'}</span>

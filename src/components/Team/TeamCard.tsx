@@ -9,7 +9,7 @@ interface TeamCardProps {
 
 export const TeamCard = ({ member }: TeamCardProps) => {
   return (
-    <div className="relative rounded-2xl overflow-hidden bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 p-6 flex flex-col items-center text-center hover:border-[#EF4444]/50 transition-all shadow-lg">
+    <div className="relative rounded-2xl overflow-hidden bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 p-6 flex flex-col items-center text-center hover:border-[#E31E24]/50 transition-all shadow-lg">
       {member.dealsCount !== undefined && member.dealsCount > 0 && (
         <div className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-500 text-[10px] font-extrabold">
           <Star size={10} fill="currentColor" />
@@ -17,7 +17,7 @@ export const TeamCard = ({ member }: TeamCardProps) => {
         </div>
       )}
 
-      <div className="relative w-28 h-28 rounded-full overflow-hidden border-2 border-[#EF4444] mb-4 shadow-md">
+      <div className="relative w-28 h-28 rounded-full overflow-hidden border-2 border-[#E31E24] mb-4 shadow-md">
         <Image
           src={member.image}
           alt={member.name}
@@ -28,7 +28,7 @@ export const TeamCard = ({ member }: TeamCardProps) => {
       </div>
 
       <h3 className="text-lg font-bold text-zinc-900 dark:text-white">{member.name}</h3>
-      <p className="text-xs font-semibold text-[#EF4444] uppercase tracking-wider mb-2">
+      <p className="text-xs font-semibold text-[#E31E24] uppercase tracking-wider mb-2">
         {member.role}
       </p>
       <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">{member.bio}</p>

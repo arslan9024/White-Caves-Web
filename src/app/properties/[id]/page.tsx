@@ -108,7 +108,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/properties"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-[#EF4444] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-[#E31E24] transition-colors"
           >
             <ArrowLeft size={14} /> Back to Verified Inventory
           </Link>
@@ -127,7 +127,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
               className="object-cover"
             />
             <div className="absolute top-4 left-4 flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#EF4444] text-white text-xs font-bold uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-[#E31E24] text-white text-xs font-bold uppercase tracking-wider">
                 {property.status}
               </span>
               <span className="px-3 py-1 rounded-full bg-zinc-950/80 text-white text-xs font-semibold backdrop-blur-md">
@@ -138,7 +138,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
 
           <div className="lg:col-span-5 p-8 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col justify-between space-y-6">
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#EF4444] mb-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#E31E24] mb-2">
                 <MapPin size={14} />
                 <span>{property.location}</span>
               </div>
@@ -148,7 +148,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
                 <div className="text-xs uppercase tracking-wider text-zinc-500">
                   DLD Registered Asking Price
                 </div>
-                <div className="text-3xl sm:text-4xl font-black font-mono text-[#EF4444] mt-1">
+                <div className="text-3xl sm:text-4xl font-black font-mono text-[#E31E24] mt-1">
                   {formattedAed}
                 </div>
                 <div className="flex flex-wrap gap-3 mt-2 text-xs font-mono text-zinc-500">
@@ -200,7 +200,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3.5 rounded-xl bg-[#E31E24] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
               >
                 <Phone size={14} /> Schedule Private Viewing (15m VIP SLA)
               </a>
@@ -214,7 +214,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
 
         {/* Statutory Acquisition Cost & UAE Mortgage Breakdown */}
         <section className="rounded-2xl p-8 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-zinc-800/80">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#EF4444] mb-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E31E24] mb-2">
             <Calculator size={15} />
             <span>UAE Statutory Acquisition & Mortgage Breakdown</span>
           </div>
@@ -239,7 +239,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
             </div>
             <div className="p-5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800">
               <div className="text-xs text-zinc-500">Estimated Monthly EMI</div>
-              <div className="text-xl font-black font-mono text-[#EF4444] mt-1">
+              <div className="text-xl font-black font-mono text-[#E31E24] mt-1">
                 AED {mortgage.monthlyEmiAed.toLocaleString()}
               </div>
               <div className="text-[11px] text-zinc-400 mt-1">Principal + Interest</div>
@@ -272,7 +272,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
 
 export default function PropertyDetailPage({ params }: PropertyDetailPageProps) {
   return (
-    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#EF4444] selection:text-white">
+    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#E31E24] selection:text-white">
       <Navbar />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-6 lg:px-12 py-12">

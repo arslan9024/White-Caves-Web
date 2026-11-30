@@ -141,7 +141,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/#communities"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-[#EF4444] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-[#E31E24] transition-colors"
         >
           <ArrowLeft size={14} /> Back to All Master Communities
         </Link>
@@ -162,7 +162,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
             className="object-cover"
           />
           {community.badge && (
-            <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#EF4444] text-white text-xs font-bold uppercase tracking-wider">
+            <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#E31E24] text-white text-xs font-bold uppercase tracking-wider">
               {community.badge}
             </div>
           )}
@@ -170,7 +170,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
 
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#EF4444] mb-2">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E31E24] mb-2">
               <MapPin size={14} />
               <span>Dubai Master Community Intelligence</span>
             </div>
@@ -221,7 +221,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3.5 rounded-xl bg-[#E31E24] hover:bg-red-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
           >
             <Phone size={14} /> Request {community.name} Specialist Briefing
           </a>
@@ -230,7 +230,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
 
       {/* Sub-Clusters */}
       <section className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-zinc-800">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#EF4444] mb-3">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E31E24] mb-3">
           <Sparkles size={14} />
           <span>Prime Sub-Communities & Enclaves</span>
         </div>
@@ -240,7 +240,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
               key={cluster}
               className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold"
             >
-              <Building2 size={12} className="inline mr-1.5 text-[#EF4444]" />
+              <Building2 size={12} className="inline mr-1.5 text-[#E31E24]" />
               {cluster}
             </span>
           ))}
@@ -253,7 +253,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
           <h2 className="text-2xl font-black">Featured Acquisitions in {community.name}</h2>
           <Link
             href="/properties"
-            className="text-xs font-bold uppercase tracking-wider text-[#EF4444] hover:underline"
+            className="text-xs font-bold uppercase tracking-wider text-[#E31E24] hover:underline"
           >
             View All Inventory &rarr;
           </Link>
@@ -270,7 +270,7 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
 
 export default function CommunityGuidePage({ params }: CommunityGuidePageProps) {
   return (
-    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#EF4444] selection:text-white">
+    <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#E31E24] selection:text-white">
       <Navbar />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-6 lg:px-12 py-12">

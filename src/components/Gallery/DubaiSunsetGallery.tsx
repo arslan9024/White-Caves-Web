@@ -42,7 +42,7 @@ export const DubaiSunsetGallery = ({
     >
       <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-gradient-to-tr from-amber-500 to-[#EF4444] text-white shadow-lg shadow-red-600/20">
+          <div className="p-2.5 rounded-xl bg-gradient-to-tr from-amber-500 to-[#E31E24] text-white shadow-lg shadow-red-600/20">
             <Camera size={22} />
           </div>
           <div>
@@ -74,7 +74,7 @@ export const DubaiSunsetGallery = ({
                 setSelectedPhoto(photo);
               }
             }}
-            className="group relative h-64 rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#EF4444]/60 shadow-xl transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EF4444]"
+            className="group relative h-64 rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-[#E31E24]/60 shadow-xl transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E31E24]"
           >
             <Image
               src={photo.imageUrl}
@@ -99,7 +99,7 @@ export const DubaiSunsetGallery = ({
                 {photo.title}
               </h4>
               <p className="flex items-center gap-1 text-[11px] text-zinc-300 mt-0.5">
-                <MapPin size={12} className="text-[#EF4444] shrink-0" />
+                <MapPin size={12} className="text-[#E31E24] shrink-0" />
                 <span className="truncate">{photo.location}</span>
               </p>
             </div>
@@ -146,13 +146,13 @@ export const DubaiSunsetGallery = ({
                   {selectedPhoto.title}
                 </h4>
                 <p className="text-xs text-zinc-400 flex items-center gap-1 mt-0.5">
-                  <MapPin size={13} className="text-[#EF4444]" />
+                  <MapPin size={13} className="text-[#E31E24]" />
                   {selectedPhoto.location} · <span className="italic">{selectedPhoto.curatedBy}</span>
                 </p>
               </div>
               <Link
                 href={`/properties?community=${selectedPhoto.communitySlug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EF4444] hover:bg-red-600 text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E31E24] hover:bg-red-600 text-white text-xs font-bold transition-colors"
               >
                 Explore Community
                 <ArrowUpRight size={14} />

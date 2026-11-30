@@ -23,7 +23,7 @@ export const RegulatoryTrustStrip = () => (
             key={title}
             className="flex items-center gap-2.5 bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 hover:border-red-500/40 rounded-xl px-3 py-2 transition-all group"
           >
-            <div className="p-1.5 rounded-lg bg-red-500/10 text-red-500 group-hover:bg-[#EF4444] group-hover:text-white transition-colors">
+            <div className="p-1.5 rounded-lg bg-red-500/10 text-red-500 group-hover:bg-[#E31E24] group-hover:text-white transition-colors">
               <Icon className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="flex flex-col min-w-0">
