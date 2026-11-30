@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# White Caves Real Estate LLC — Public Web Portal (AEGIS V6.0)
 
-## Getting Started
+[![CI](https://github.com/arslan9024/White-Caves/actions/workflows/ci.yml/badge.svg)](https://github.com/arslan9024/White-Caves/actions/workflows/ci.yml)
+[![RERA](https://img.shields.io/badge/RERA_ORN-44483-blue.svg)](https://whitecaves.com)
+[![DET](https://img.shields.io/badge/DET_License-1388443-red.svg)](https://whitecaves.com)
 
-First, run the development server:
+---
+
+## Overview
+
+Next.js 16 SSR + App Router public portal for White Caves Real Estate LLC.  
+Serves DAMAC Hills 2 / Akoya cluster landing pages, faceted property filters,
+PDC cheque / ROI calculators, and 1-click "Book Viewing" / "WhatsApp Linda" CTAs.
+
+---
+
+## Sovereign Governance
+
+| Rule | Detail |
+|------|--------|
+| **Canonical Port** | Web portal runs on `:3001` (see `ports.manifest.json`) |
+| **Privacy Law** | Zero leaked `doorNumber`, `plotNumber`, `sdNumber`, `municipalityNo`, `dewaPremiseNo`, or owner contacts in public SSR HTML or API responses (`AEG-043-P`) |
+| **Single-Purpose Law** | Every source file strictly `< 350` lines (`AEG-042`) |
+| **Brand** | White Caves Red `#E31E24` · Crisp White `#FFFFFF` · Deep Slate `#0F172A` |
+| **i18n** | EN/AR with RTL logical CSS (`LanguageContext`) |
+| **Contract Source** | `shared/contracts/openapi.json` synced from `White-Caves-Server` via `Aegis-Sterling/src/sync/runSync.ts` |
+
+---
+
+## Quick Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci                      # Install dependencies
+npm run dev                 # Start Next.js dev server on :3001
+npm run build               # Production build
+npm run typecheck           # 0 TS errors gate
+npm run lint                # ESLint
+npm test                    # Vitest smoke suite (i18n dictionary + unit)
+npm run check:limits        # 0 files >= 350 lines (AEG-042)
+npm run aegis:health        # AEGIS V6.0 health check
+npm run aegis:compliance    # AEG-001..AEG-046 compliance export
 ```
 
-Open [http://localhost:3001](http://localhost:3001) with your browser to see the result.
+---
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+## SEO & Lighthouse Standards
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `generateMetadata` per route with `RealEstateListing` JSON-LD schema
+- `sitemap.xml` and `robots.txt` auto-generated
+- Lighthouse CI: Performance ≥ 90, Accessibility ≥ 90, SEO ≥ 95
+- AVIF / WebP with `next/image` lazy loading
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Lead Capture & Revenue Funnel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Feature | Route | Backend |
+|---------|-------|---------|
+| WhatsApp Linda CTA | `/properties/[id]` | `POST /api/leads` (:5000) |
+| Book Viewing Form | `/book-viewing` | `POST /api/viewings` (:5000) |
+| PDC/ROI Calculator | `/calculator` | Client-side `realEstateMath.fp.ts` |
+| Property Finder XML | n/a | `GET /api/feeds/portals.xml` (:5000) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All public forms route directly to `White-Caves-Server` (`:5000`).  
+Zero private unit/plot/DEWA/owner fields exposed in SSR HTML or API payloads.
