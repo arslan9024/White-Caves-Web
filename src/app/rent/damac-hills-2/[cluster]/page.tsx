@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
+import { ClusterStructuredData } from '@/components/seo/ClusterStructuredData';
 import {
   DH2_CLUSTERS_SEO,
   buildLindaWhatsAppUrl,
@@ -60,6 +61,7 @@ export default async function Dh2ClusterRentPage({ params }: ClusterPageProps) {
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ClusterStructuredData clusterName={info.name} clusterSlug={info.slug} />
       <Navbar />
 
       <main className="flex-1">
