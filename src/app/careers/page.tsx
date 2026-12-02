@@ -4,7 +4,7 @@ import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
 import { QuickSearchModal } from '@/components/QuickSearch';
 import { CAREER_OPENINGS } from '@/data/corporate.data';
-import { LOCKED_12_DIRECTORATE_OPENINGS } from '@/data/bhaktiDirectorateOpenings.data';
+import { LOCKED_12_DIRECTORATE_OPENINGS } from '@/data/meshDirectorateOpenings.data';
 import { WHATSAPP_LINK } from '@/data/nav.data';
 
 export const metadata = {
@@ -38,7 +38,7 @@ export default function CareersPage() {
         <section className="px-6 lg:px-12 py-14 max-w-7xl mx-auto border-b border-zinc-200 dark:border-zinc-800">
           <div className="mb-8">
             <span className="text-xs uppercase tracking-widest text-[#E31E24] font-bold">
-              Bhakti 1-12-108 Executive Leadership Track
+              Sovereign Mesh Topology 1-12-108 Executive Leadership Track
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white mt-1">
               12 Corporate Directorates &amp; 108 Division Manager Openings

@@ -1,6 +1,6 @@
 /**
- * bhaktiDirectorateOpenings.data.ts — 12 Locked Corporate Directorate Executive Openings
- * Synchronized with BHAKTI_LOCKED_DEPARTMENTS_12 & Operational AI Supervisor Chains per TURING-ECOSYSTEM-SYNC-016 (< 350 lines).
+ * meshDirectorateOpenings.data.ts — 12 Locked Corporate Directorate Executive Openings
+ * Synchronized with MESH_LOCKED_DEPARTMENTS_12 & Operational AI Supervisor Chains per TURING-ECOSYSTEM-SYNC-016 (< 350 lines).
  */
 
 export interface DirectorateCareerOpening {
