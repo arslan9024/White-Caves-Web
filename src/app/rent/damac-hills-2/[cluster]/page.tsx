@@ -5,6 +5,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
 import { ClusterStructuredData } from '@/components/seo/ClusterStructuredData';
+import { Dh2LeadCaptureForm } from '@/components/seo/Dh2LeadCaptureForm';
 import {
   DH2_CLUSTERS_SEO,
   buildLindaWhatsAppUrl,
@@ -212,6 +213,10 @@ export default async function Dh2ClusterRentPage({ params }: ClusterPageProps) {
           </div>
         </section>
       </main>
+
+      <section className="px-6 lg:px-12 max-w-7xl mx-auto">
+        <Dh2LeadCaptureForm cluster={info.name} />
+      </section>
 
       <Footer />
       <WhatsAppConciergePill />

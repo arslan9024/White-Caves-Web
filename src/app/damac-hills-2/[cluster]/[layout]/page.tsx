@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { buildLindaWhatsAppUrl, computePdcEjariBreakdown } from '@/utils/currencyConversion.fp';
+import { Dh2LeadCaptureForm } from '@/components/seo/Dh2LeadCaptureForm';
 
 interface PageProps {
   params: Promise<{ cluster: string; layout: string }>;
@@ -47,6 +48,8 @@ export default async function Dh2ClusterLayoutPage({ params }: PageProps) {
           Browse Similar Units
         </Link>
       </div>
+
+      <Dh2LeadCaptureForm cluster={cleanCluster} layout={cleanLayout} />
     </main>
   );
 }
