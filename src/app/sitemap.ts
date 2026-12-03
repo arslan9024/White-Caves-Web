@@ -3,8 +3,9 @@ import { ALL_PROPERTIES } from '@/data/all-properties.data';
 import { COMMUNITIES } from '@/components/AreaGuides/areaGuides.data';
 import { DH2_CLUSTERS_SEO } from '@/data/dh2Clusters.data';
 import { fetchPublicRentals } from '@/lib/inventoryApi';
+import { SITE_URL } from '@/lib/siteUrl';
 
-const BASE_URL = 'https://whitecaves.ae';
+const BASE_URL = SITE_URL;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString();

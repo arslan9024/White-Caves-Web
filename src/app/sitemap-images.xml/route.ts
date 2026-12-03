@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
+import { SITE_URL } from '@/lib/siteUrl';
 
 export async function GET() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://whitecaves.ae';
+  const baseUrl = SITE_URL;
   const clusters = ['vardon', 'claret', 'amazonia', 'mimosa', 'aquilegia'];
 
   const urls = clusters

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { maskPhone } from '../../../../lib/leadProxy';
 
 export interface LeadCapturePayload {
   name: string;
@@ -71,8 +72,30 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       signal: AbortSignal.timeout(1500),
     });
     syncedToCrm = crmRes.ok;
-  } catch {
+    if (!crmRes.ok) {
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          event: 'webhook_lead_backend_error',
+          leadId,
+          status: crmRes.status,
+          maskedPhone: maskPhone(payload.phone),
+          timestamp: new Date().toISOString(),
+        })
+      );
+    }
+  } catch (error) {
     syncedToCrm = false;
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        event: 'webhook_lead_unreachable',
+        leadId,
+        reason: error instanceof Error ? error.message : 'Unknown network error',
+        maskedPhone: maskPhone(payload.phone),
+        timestamp: new Date().toISOString(),
+      })
+    );
   }
 
   const result: LeadCaptureResult = {

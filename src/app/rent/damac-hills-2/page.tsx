@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/siteUrl';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Villas & Townhouses for Rent in DAMAC Hills 2 (Akoya Oxygen) | White Caves Real Estate',
   description:
     'Rent verified 3BR, 4BR & 5BR villas and townhouses in DAMAC Hills 2 directly with White Caves Real Estate LLC. Explore Pacifica, Camelia, Albizia, Basswood, Clivia & Amargo with direct WhatsApp viewing booking and RERA Ejari.',
-  alternates: { canonical: 'https://whitecaves.ae/rent/damac-hills-2' },
+  alternates: { canonical: `${SITE_URL}/rent/damac-hills-2` },
 };
 
 export default function DamacHills2RentHubPage() {
@@ -23,7 +24,7 @@ export default function DamacHills2RentHubPage() {
     '@type': 'CollectionPage',
     name: 'DAMAC Hills 2 Villas & Townhouses for Rent — White Caves Real Estate LLC',
     description: metadata.description,
-    url: 'https://whitecaves.ae/rent/damac-hills-2',
+    url: `${SITE_URL}/rent/damac-hills-2`,
     provider: {
       '@type': 'RealEstateAgent',
       name: 'White Caves Real Estate LLC',

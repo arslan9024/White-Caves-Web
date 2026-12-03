@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE_URL } from '@/lib/siteUrl';
 
 export interface ClusterStructuredDataProps {
   clusterName: string;
@@ -13,7 +14,7 @@ export interface ClusterStructuredDataProps {
 export const ClusterStructuredData: React.FC<ClusterStructuredDataProps> = ({
   clusterName,
   clusterSlug,
-  canonicalBaseUrl = 'https://whitecaves.ae',
+  canonicalBaseUrl = SITE_URL,
 }) => {
   const breadcrumbLd = {
     '@context': 'https://schema.org',

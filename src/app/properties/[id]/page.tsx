@@ -23,6 +23,7 @@ import { PropertyCard } from '@/components/Properties/PropertyCard';
 import { ALL_PROPERTIES } from '@/data/all-properties.data';
 import { fetchVerifiedInventory } from '@/lib/inventoryApi';
 import { buildRealEstateListingJsonLd } from '@/lib/realEstateJsonLd';
+import { SITE_URL } from '@/lib/siteUrl';
 import { buildPropertyOgMetadata } from '@/lib/ogMetadata';
 import { simulateUaeMortgage } from '@/lib/mortgageSimulator';
 import { convertFromAed } from '@/lib/currencyConverter';
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: PropertyDetailPageProps): Pro
   return buildPropertyOgMetadata({
     title: `${property.title} — ${property.location}`,
     description: `${property.bedrooms} Bed, ${property.bathrooms} Bath ${property.type} (${property.sqft.toLocaleString()} sq.ft) in ${property.location}. DLD Trakheesi Verified by White Caves Real Estate LLC.`,
-    url: `https://whitecaves.ae/properties/${property.id}`,
+    url: `${SITE_URL}/properties/${property.id}`,
     imageUrl: property.images[0] || '/images/dubai-skyline.jpg',
   });
 }
@@ -87,7 +88,7 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
     id: property.id,
     title: property.title,
     description: `${property.bedrooms} Bedroom ${property.type} in ${property.location}`,
-    url: `https://whitecaves.ae/properties/${property.id}`,
+    url: `${SITE_URL}/properties/${property.id}`,
     priceAed: property.price,
     currency: property.currency || 'AED',
     imageUrl: property.images[0],

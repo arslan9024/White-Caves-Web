@@ -23,6 +23,7 @@ import {
   fetchPublicRentals,
 } from '@/lib/inventoryApi';
 import { buildBreadcrumbJsonLd, buildRealEstateListingJsonLd } from '@/lib/realEstateJsonLd';
+import { SITE_URL } from '@/lib/siteUrl';
 import { buildPropertyOgMetadata } from '@/lib/ogMetadata';
 import { ViewingRequestForm } from './ViewingRequestForm';
 
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: RentalDetailPageProps): Promi
   return buildPropertyOgMetadata({
     title: `${rental.title} — ${rental.subCommunity}, ${rental.community} (AED ${rental.annualRentAed.toLocaleString()}/yr)`,
     description: `${rental.bedrooms} Bed, ${rental.bathrooms} Bath ${rental.type} (${rental.areaSqFt.toLocaleString()} sq.ft) in ${rental.subCommunity}, ${rental.community}. Up to ${rental.chequesCount} cheques, RERA Permit #${rental.reraPermitNumber}.`,
-    url: `https://whitecaves.ae/rent/${rental.slug}`,
+    url: `${SITE_URL}/rent/${rental.slug}`,
     imageUrl: rental.images[0] || '/images/dubai-skyline.jpg',
   });
 }
@@ -79,7 +80,7 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
     id: rental.id,
     title: rental.title,
     description: rental.description,
-    url: `https://whitecaves.ae/rent/${rental.slug}`,
+    url: `${SITE_URL}/rent/${rental.slug}`,
     priceAed: rental.annualRentAed,
     currency: 'AED',
     imageUrl: rental.images[0] || '/images/dubai-skyline.jpg',
@@ -90,10 +91,10 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
   });
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: 'Home', url: 'https://whitecaves.ae' },
-    { name: 'Rentals', url: 'https://whitecaves.ae/rent' },
-    { name: rental.community, url: `https://whitecaves.ae/rent?community=${encodeURIComponent(rental.community)}` },
-    { name: rental.title, url: `https://whitecaves.ae/rent/${rental.slug}` },
+    { name: 'Home', url: SITE_URL },
+    { name: 'Rentals', url: `${SITE_URL}/rent` },
+    { name: rental.community, url: `${SITE_URL}/rent?community=${encodeURIComponent(rental.community)}` },
+    { name: rental.title, url: `${SITE_URL}/rent/${rental.slug}` },
   ]);
 
   return (

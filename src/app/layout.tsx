@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/siteUrl";
 import { Inter, Outfit } from "next/font/google";
 import { ThemeProvider } from "../components/Theme";
 import "./globals.css";
@@ -14,14 +15,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://whitecaves.ae"),
+  metadataBase: new URL(SITE_URL),
   title: "White Caves Real Estate | Luxury Properties Dubai",
   description: "Discover premier luxury real estate, off-plan projects, and high-yield investment properties in Dubai with White Caves Real Estate LLC.",
   keywords: ["Dubai Real Estate", "White Caves", "Luxury Villas Dubai", "Offplan Dubai", "Palm Jumeirah", "Downtown Dubai"],
   openGraph: {
     title: "White Caves Real Estate LLC | Dubai",
     description: "Discover premier luxury real estate, off-plan projects, and high-yield investment properties in Dubai.",
-    url: "https://whitecaves.ae",
+    url: SITE_URL,
     siteName: "White Caves Real Estate",
     images: [
       {

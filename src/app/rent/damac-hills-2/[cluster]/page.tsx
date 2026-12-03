@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/siteUrl';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: ClusterPageProps): Promise<Me
   return {
     title: `${data.name}, DAMAC Hills 2 — Villas & Townhouses for Rent | White Caves Real Estate`,
     description: data.seoDescription,
-    alternates: { canonical: `https://whitecaves.ae/rent/damac-hills-2/${data.slug}` },
+    alternates: { canonical: `${SITE_URL}/rent/damac-hills-2/${data.slug}` },
   };
 }
 
@@ -52,7 +53,7 @@ export default async function Dh2ClusterRentPage({ params }: ClusterPageProps) {
     '@type': 'WebPage',
     name: `${info.name} DAMAC Hills 2 Villas & Townhouses for Rent`,
     description: info.seoDescription,
-    url: `https://whitecaves.ae/rent/damac-hills-2/${info.slug}`,
+    url: `${SITE_URL}/rent/damac-hills-2/${info.slug}`,
     about: {
       '@type': 'Place',
       name: `${info.name}, DAMAC Hills 2, Dubai`,

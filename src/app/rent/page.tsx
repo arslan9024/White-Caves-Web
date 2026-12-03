@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/siteUrl';
 import { Bed, Bath, Square, MapPin, ShieldCheck, CheckCircle2, Phone } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -30,7 +31,7 @@ export async function generateMetadata({ searchParams }: RentIndexPageProps): Pr
   return buildPropertyOgMetadata({
     title: `${brLabel}Villas & Apartments for Rent${communityLabel} — Flexible Cheques & Instant Ejari`,
     description: `Browse RERA-verified rental villas, townhouses, and apartments${communityLabel}. Filter by annual rent budget, bedrooms, and cheque plans with direct WhatsApp viewing booking via Linda AI.`,
-    url: 'https://whitecaves.ae/rent',
+    url: `${SITE_URL}/rent`,
     imageUrl: '/images/dubai-skyline.jpg',
   });
 }
