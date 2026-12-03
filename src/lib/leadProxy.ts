@@ -69,7 +69,15 @@ export async function proxyLeadRequest(
   };
 
   const leadId = `wc-lead-${Date.now()}`;
-  const serverUrl = (process.env.WHITE_CAVES_SERVER_URL ?? 'http://localhost:5001').replace(/\/+$/, '');
+  const defaultServerUrl =
+    process.env.NODE_ENV === 'production'
+      ? 'https://server.whitecaves.com'
+      : 'http://localhost:5001';
+  const serverUrl = (
+    process.env.WHITE_CAVES_SERVER_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    defaultServerUrl
+  ).replace(/\/+$/, '');
   const timestamp = new Date().toISOString();
 
   try {

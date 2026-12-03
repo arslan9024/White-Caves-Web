@@ -11,10 +11,16 @@ import { FALLBACK_WEB_RENTALS, type PublicRentalDto } from '@/data/publicRentals
 
 export { FALLBACK_WEB_RENTALS, type PublicRentalDto };
 
-export const SERVER_API_BASE_URL =
+export const DEFAULT_SERVER_API_BASE_URL =
+  process.env.NODE_ENV === 'production'
+    ? 'https://server.whitecaves.com'
+    : 'http://localhost:5001';
+
+export const SERVER_API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL ||
   process.env.WHITE_CAVES_SERVER_URL ||
-  'http://localhost:5001';
+  DEFAULT_SERVER_API_BASE_URL
+).replace(/\/+$/, '');
 
 interface ServerPropertyRecord {
   id?: string;

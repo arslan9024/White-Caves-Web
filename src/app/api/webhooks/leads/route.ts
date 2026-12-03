@@ -61,7 +61,15 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   };
 
   const leadId = `wc-lead-${Date.now()}`;
-  const serverUrl = process.env.WHITE_CAVES_SERVER_URL ?? 'http://localhost:5001';
+  const defaultServerUrl =
+    process.env.NODE_ENV === 'production'
+      ? 'https://server.whitecaves.com'
+      : 'http://localhost:5001';
+  const serverUrl = (
+    process.env.WHITE_CAVES_SERVER_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    defaultServerUrl
+  ).replace(/\/+$/, '');
   let syncedToCrm = false;
 
   try {
