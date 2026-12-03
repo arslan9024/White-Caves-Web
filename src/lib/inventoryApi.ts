@@ -8,13 +8,14 @@ import { Property } from '@/types/property.types';
 import { ALL_PROPERTIES } from '@/data/all-properties.data';
 import { FEATURED_PROPERTIES } from '@/data/properties.data';
 import { FALLBACK_WEB_RENTALS, type PublicRentalDto } from '@/data/publicRentals.data';
+import { getServiceOrigin } from '../../shared/contracts/ports.config';
 
 export { FALLBACK_WEB_RENTALS, type PublicRentalDto };
 
 export const DEFAULT_SERVER_API_BASE_URL =
   process.env.NODE_ENV === 'production'
     ? 'https://server.whitecaves.com'
-    : 'http://127.0.0.1:5000';
+    : getServiceOrigin('server');
 
 export const SERVER_API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL ||
