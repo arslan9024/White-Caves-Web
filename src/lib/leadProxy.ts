@@ -72,7 +72,7 @@ export async function proxyLeadRequest(
   const defaultServerUrl =
     process.env.NODE_ENV === 'production'
       ? 'https://server.whitecaves.com'
-      : 'http://localhost:5001';
+      : 'http://127.0.0.1:5000';
   const serverUrl = (
     process.env.WHITE_CAVES_SERVER_URL ||
     process.env.NEXT_PUBLIC_API_URL ||
