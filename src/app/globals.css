@@ -15,6 +15,14 @@
   --color-wc-slate-100: #F1F5F9;
   --color-wc-slate-50: #F8FAFC;
 
+  --color-brand-red: #E31E24;
+  --color-surface: var(--bg-surface, #FFFFFF);
+  --color-surface-elevated: var(--bg-surface-elevated, #F8FAFC);
+  --color-primary: var(--text-primary, #0F172A);
+  --color-secondary: var(--text-secondary, #334155);
+  --color-muted: var(--text-muted, #64748B);
+  --color-border-subtle: var(--border-subtle, #E2E8F0);
+
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-outfit), system-ui, -apple-system, sans-serif;
 }
