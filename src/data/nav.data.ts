@@ -16,5 +16,5 @@ export const NAV_LINKS: NavItem[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export const PORTAL_LINK = 'https://app.whitecaves.com';
+export const PORTAL_LINK = 'https://auth.whitecaves.com';
 export const WHATSAPP_LINK = 'https://wa.me/971585919024';
