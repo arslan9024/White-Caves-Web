@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, User, Phone, Mail } from 'lucide-react';
+import { resolvePublicCampaignRoute } from '@/utils/campaignRouting.fp';
 
 interface Dh2LeadCaptureFormProps {
   cluster: string;
@@ -20,6 +21,8 @@ export function Dh2LeadCaptureForm({ cluster, layout }: Dh2LeadCaptureFormProps)
     setStatus('submitting');
     setFeedback('');
 
+    const route = resolvePublicCampaignRoute({ community: 'damac-hills-2', cluster });
+
     try {
       const res = await fetch('/api/webhooks/leads', {
         method: 'POST',
@@ -31,6 +34,8 @@ export function Dh2LeadCaptureForm({ cluster, layout }: Dh2LeadCaptureFormProps)
           cluster,
           layout,
           source: 'dh2-cluster-seo',
+          campaign_manager: route.campaignManager,
+          community: route.community,
         }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string; leadId?: string };
@@ -40,7 +45,7 @@ export function Dh2LeadCaptureForm({ cluster, layout }: Dh2LeadCaptureFormProps)
         return;
       }
       setStatus('success');
-      setFeedback(`Viewing request received (${data.leadId}). Linda will contact you shortly.`);
+      setFeedback(`Viewing request received (${data.leadId}). ${route.campaignManagerName} will contact you shortly.`);
       setName('');
       setPhone('');
       setEmail('');
