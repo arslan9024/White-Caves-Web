@@ -17,6 +17,7 @@ import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
 import { QuickSearchModal } from '@/components/QuickSearch';
 import { PropertyCard } from '@/components/Properties/PropertyCard';
+import { CommunityLeadCaptureForm } from '@/components/seo/CommunityLeadCaptureForm';
 import { COMMUNITIES } from '@/components/AreaGuides/areaGuides.data';
 import { ALL_PROPERTIES } from '@/data/all-properties.data';
 import { fetchVerifiedInventory } from '@/lib/inventoryApi';
@@ -246,6 +247,9 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
           ))}
         </div>
       </section>
+
+      {/* Community Inquiry Form */}
+      <CommunityLeadCaptureForm communitySlug={slug} communityName={community.name} />
 
       {/* Active Properties in Community */}
       <section className="space-y-6">
