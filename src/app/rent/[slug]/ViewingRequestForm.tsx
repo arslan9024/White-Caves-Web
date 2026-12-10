@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Calendar, CheckCircle2, Phone, Send } from 'lucide-react';
 import { SERVER_API_BASE_URL, type PublicRentalDto } from '@/lib/inventoryApi';
+import { dispatchToSanctumMesh } from '@/lib/sanctumDispatch';
 
 interface ViewingRequestFormProps {
   rental: PublicRentalDto;
@@ -31,6 +32,18 @@ export function ViewingRequestForm({ rental }: ViewingRequestFormProps) {
     }
 
     setIsSubmitting(true);
+    void dispatchToSanctumMesh({
+      sourceChannel: 'WEB_BOOK_VIEWING',
+      intent: `Book viewing for ${rental.title} (${rental.subCommunity}, ${rental.community})`,
+      payload: {
+        tenantName: tenantName.trim(),
+        tenantPhone: tenantPhone.trim(),
+        tenantEmail: tenantEmail.trim() || undefined,
+        propertyId: rental.id,
+        propertySlug: rental.slug,
+        preferredViewingAt: preferredViewingAt || undefined,
+      },
+    });
     try {
       const res = await fetch(`${SERVER_API_BASE_URL}/api/public/leads/inquiry`, {
         method: 'POST',

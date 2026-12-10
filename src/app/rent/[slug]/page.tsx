@@ -26,6 +26,7 @@ import { buildBreadcrumbJsonLd, buildRealEstateListingJsonLd } from '@/lib/realE
 import { SITE_URL } from '@/lib/siteUrl';
 import { buildPropertyOgMetadata } from '@/lib/ogMetadata';
 import { ViewingRequestForm } from './ViewingRequestForm';
+import { WhatsAppLindaButton } from './WhatsAppLindaButton';
 
 export const instant = false;
 
@@ -277,15 +278,13 @@ export default async function RentalDetailPage({ params }: RentalDetailPageProps
                   </span>
                 </div>
 
-                <a
+                <WhatsAppLindaButton
                   href={rental.assignedBroker.whatsappDeepLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="whatsapp-linda-cta"
-                  className="w-full py-3.5 rounded-xl bg-[#25D366] text-zinc-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:opacity-90 transition"
-                >
-                  <Phone size={15} /> WhatsApp Linda / Agent Instantly
-                </a>
+                  propertyId={rental.id}
+                  propertySlug={rental.slug}
+                  title={rental.title}
+                  community={rental.community}
+                />
               </div>
 
               <div className="flex items-center gap-2 text-[11px] text-zinc-500">
