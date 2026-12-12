@@ -7,6 +7,7 @@ import {
   CONCIERGE_INQUIRY_OPTIONS,
 } from './concierge.data';
 import { captureWhatsAppLeadToLinda } from '../../lib/inventoryApi';
+import { buildWhatsAppLindaDeepLink } from '../../lib/whatsappLindaLink.fp';
 
 export const WhatsAppConciergePill = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +17,11 @@ export const WhatsAppConciergePill = () => {
       category: 'VIP_CONCIERGE_LEAD',
       inquiryText: customMessage,
     });
-    const url = `https://wa.me/${CONCIERGE_WHATSAPP_NUMBER}?text=${encodeURIComponent(customMessage)}`;
+    const url = buildWhatsAppLindaDeepLink({
+      phoneDigits: CONCIERGE_WHATSAPP_NUMBER,
+      utmSource: 'vip_concierge_pill',
+      unitRef: customMessage.slice(0, 80),
+    });
     window.open(url, '_blank', 'noopener,noreferrer');
     setIsOpen(false);
   };
