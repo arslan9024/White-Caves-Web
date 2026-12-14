@@ -34,7 +34,7 @@ function assertZeroPrivateFields(
 }
 
 async function fetchClusterListings(cluster: string): Promise<readonly PublicPropertyProjection[]> {
-  const serverBase = process.env.INTERNAL_API_URL ?? 'http://127.0.0.1:5001';
+  const serverBase = process.env.INTERNAL_API_URL ?? 'http://127.0.0.1:5000';
   const res = await fetch(
     `${serverBase}/api/public/properties?community=DAMAC_HILLS_2&cluster=${encodeURIComponent(cluster)}`,
     { next: { revalidate: 60 } }
