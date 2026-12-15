@@ -5,10 +5,6 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     pool: 'forks',
-    environmentMatchGlobs: [
-      ['**/*.fp.test.ts', 'node'],
-      ['**/*.test.tsx', 'jsdom'],
-    ],
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
     exclude: ['**/node_modules/**', '**/.next/**'],
     coverage: {
