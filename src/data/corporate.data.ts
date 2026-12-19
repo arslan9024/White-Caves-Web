@@ -111,35 +111,35 @@ export const CORPORATE_VALUES: CorporateValue[] = [
 export const BROKERAGE_SERVICES: BrokerageServiceItem[] = [
   {
     id: 'acquisition-advisory',
-    title: 'Prime Acquisition & Off-Plan Advisory',
-    subtitle: 'Direct Developer Allocations & Trophy Resales',
-    badge: 'Dept 01 & 02',
+    title: 'Off-Plan Primary Advisory (Developer SPA & Oqood)',
+    subtitle: 'Direct Tier-1 Developer Allocations · Supervised by Claire Sinclair (SUP-OP-06)',
+    badge: 'Dept 05 · Off-Plan Primary',
     subServices: [
-      'Pre-launch Emaar, DAMAC & Sobha allocations',
-      'Palm Jumeirah & Dubai Hills secondary villas',
-      '10-Year UAE Golden Visa portfolio structuring',
+      'Pre-launch Emaar, DAMAC, Nakheel & Sobha developer allocations',
+      'Direct Developer Sale & Purchase Agreement (SPA) execution',
+      '10-Year UAE Golden Visa & DLD Oqood registration',
     ],
     features: [
       'DLD price-per-sqft comparative underwriting',
-      'RERA Law 8/2007 escrow verification',
-      'End-to-end Form B & Form F (MOU) representation',
+      'RERA Law 8/2007 escrow account verification',
+      'Oqood milestone tracking & handover readiness',
     ],
     ctaHref: '/properties',
   },
   {
     id: 'disposition-marketing',
-    title: 'Asset Disposition & Global Syndication',
-    subtitle: 'Maximize Capital Exit Valuation',
-    badge: 'Dept 01 & 07',
+    title: 'Secondary Resale & DLD Trustee Transfers',
+    subtitle: 'Verified Secondary Market Closings · Supervised by Victoria Sterling (SUP-SM-06)',
+    badge: 'Dept 05 · Secondary Resale',
     subServices: [
-      'RERA-certified comparative market valuation',
-      '4K architectural sunset & drone media production',
-      'Direct syndication to Bayut TruCheck™ & Property Finder',
+      'RERA-certified comparative market valuation & Form A exclusivity',
+      'Activated Contract F (MOU) in Dubai REST & Developer NOC clearance',
+      'Full 1–9 DLD Registration Trustee compliance & transfer coordination',
     ],
     features: [
       'Qualified HNW buyer matching via Zoe AI',
-      'Form A exclusivity & DLD NOC management',
-      '48-hour DLD Trustee transfer coordination',
+      'Automated KYC (Passport + Emirates ID) & POA dossier readiness',
+      'DLD Registration Trustee dispatch & Title Deed transfer coordination',
     ],
     ctaHref: '/contact',
   },
@@ -180,8 +180,9 @@ export const ADVISORY_PROCESS_STEPS: ProcessWorkflowStep[] = [
   },
   {
     step: '04',
-    title: 'Escrow & DLD Trustee Transfer',
-    description: 'Execute Form F (MOU), developer NOC, and Title Deed issuance in under 48 hours.',
+    title: 'Escrow, Oqood & DLD Trustee Transfer',
+    description:
+      'Execute Developer SPA & Oqood for Off-Plan Primary or Form F (MOU), Developer NOC, and 9-point DLD Registration Trustee Title Deed transfer for Secondary Resale.',
   },
 ];
 

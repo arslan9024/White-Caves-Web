@@ -16,7 +16,7 @@ export interface CareerJobOpening {
 export const CAREER_OPENINGS: CareerJobOpening[] = [
   {
     id: 'senior-sales',
-    title: 'Senior Off-Plan & Secondary Sales Specialist',
+    title: 'Senior Sales Specialist — Off-Plan Primary (Claire Sinclair) & Secondary Resale (Victoria Sterling)',
     department: 'Sales',
     type: 'Full-Time',
     experience: '2+ Years Dubai Real Estate',
@@ -24,21 +24,21 @@ export const CAREER_OPENINGS: CareerJobOpening[] = [
     splitDetails: 'Up to 70% Dynamic Commission Split (or 100% Partner Plan)',
     visaPolicy: 'Full UAE Residence Visa, Emirates ID & RERA Card Sponsorship',
     description:
-      'Lead high-value off-plan and luxury secondary sales transactions across Dubai prime developments (Emaar, DAMAC, Nakheel, Sobha).',
+      'Execute structured Floor 6 Buying & Selling mandates across Off-Plan Primary (Developer SPA & Oqood, supervised by Claire Sinclair SUP-OP-06) and Secondary Resale (DLD Registration Trustee transfers, supervised by Victoria Sterling SUP-SM-06).',
     responsibilities: [
-      'Advise high-net-worth international investors on prime villa and penthouse acquisitions.',
-      'Conduct private property viewings and DLD comparative yield underwriting.',
-      'Leverage Linda & Zoe AI Concierge pipelines for sub-15-minute lead conversion.',
+      'Advise high-net-worth investors on Off-Plan Primary allocations (Emaar, DAMAC, Nakheel, Sobha) via SPA & Oqood registration.',
+      'Manage Secondary Resale closings from RERA Forms A/B and activated Dubai REST Contract F (MOU) through Developer NOC and 1–9 DLD Trustee transfer.',
+      'Leverage Linda & Zoe AI Concierge pipelines for sub-15-minute lead conversion and 5% UAE FTA VAT clearance.',
     ],
     requirements: [
       'Valid RERA Broker Card (BRN) or eligibility for immediate White Caves sponsorship.',
-      'Proven track record in Dubai off-plan or secondary freehold sales.',
+      'Proven track record in Dubai Off-Plan Primary or Secondary Resale DLD Trustee closings.',
       'Executive communication skills in English (additional languages highly valued).',
     ],
     perks: [
       'Direct access to 9,378+ verified portfolio mandates',
-      'Fast 24-hour commission payouts upon clearance',
-      'Full DLD conveyancing, NOC & admin typing support',
+      'Fast 24-hour commission payouts upon 5% VAT & commission clearance',
+      'Full DLD Registration Trustee conveyancing, KYC merge & NOC admin support',
     ],
   },
   {
