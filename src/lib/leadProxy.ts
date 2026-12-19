@@ -11,6 +11,11 @@ export interface LeadProxyPayload {
   preferredDate?: string;
   source?: string;
   notes?: string;
+  utmSource?: string;
+  socialLeadAttributionTag?: string;
+  damacGatePassStatus?: string;
+  gatePassCode?: string;
+  businessActivity?: 'BUY_SELL_OFF_PLAN' | 'BUY_SELL_SECONDARY' | 'LEASING';
 }
 
 export interface LeadProxyResult {
@@ -67,6 +72,20 @@ export async function proxyLeadRequest(
     preferredDate: isNonEmptyString(record.preferredDate) ? record.preferredDate.trim() : undefined,
     source: isNonEmptyString(record.source) ? record.source.trim() : defaultSource,
     notes: isNonEmptyString(record.notes) ? record.notes.trim() : undefined,
+    utmSource: isNonEmptyString(record.utmSource) ? record.utmSource.trim() : undefined,
+    socialLeadAttributionTag: isNonEmptyString(record.socialLeadAttributionTag)
+      ? record.socialLeadAttributionTag.trim()
+      : undefined,
+    damacGatePassStatus: isNonEmptyString(record.damacGatePassStatus)
+      ? record.damacGatePassStatus.trim()
+      : undefined,
+    gatePassCode: isNonEmptyString(record.gatePassCode) ? record.gatePassCode.trim() : undefined,
+    businessActivity:
+      record.businessActivity === 'BUY_SELL_OFF_PLAN' ||
+      record.businessActivity === 'BUY_SELL_SECONDARY' ||
+      record.businessActivity === 'LEASING'
+        ? record.businessActivity
+        : undefined,
   };
 
   const leadId = `wc-lead-${Date.now()}`;
