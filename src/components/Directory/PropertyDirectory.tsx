@@ -1,15 +1,19 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Property } from '@/types/property.types';
 import { PropertyCard } from '@/components/Properties/PropertyCard';
 import { fetchVerifiedInventory } from '@/lib/inventoryApi';
 
 interface PropertyDirectoryProps {
   initialProperties: Property[];
+  initialAreaId?: string;
 }
 
-export const PropertyDirectory = ({ initialProperties }: PropertyDirectoryProps) => {
+export const PropertyDirectory = ({ initialProperties, initialAreaId }: PropertyDirectoryProps) => {
+  const searchParams = useSearchParams();
+  const areaId = searchParams.get('areaId') ?? initialAreaId;
   const [properties, setProperties] = useState<Property[]>(initialProperties);
   const [selectedStatus, setSelectedStatus] = useState<string>('All');
   const [selectedType, setSelectedType] = useState<string>('All');
@@ -18,7 +22,7 @@ export const PropertyDirectory = ({ initialProperties }: PropertyDirectoryProps)
 
   useEffect(() => {
     let active = true;
-    void fetchVerifiedInventory().then((liveProps) => {
+    void fetchVerifiedInventory(areaId ? { areaId } : undefined).then((liveProps) => {
       if (active && Array.isArray(liveProps) && liveProps.length > 0) {
         setProperties(liveProps);
       }
@@ -26,7 +30,7 @@ export const PropertyDirectory = ({ initialProperties }: PropertyDirectoryProps)
     return () => {
       active = false;
     };
-  }, []);
+  }, [areaId]);
 
   const filteredProperties = useMemo(() => {
     return properties
