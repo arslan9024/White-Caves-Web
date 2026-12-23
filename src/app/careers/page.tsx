@@ -1,5 +1,6 @@
 import { Briefcase, CheckCircle2, Sparkles, MessageCircle } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
+import { InternalPortalLink } from '@/components/InternalPortalLink';
 import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
 import { QuickSearchModal } from '@/components/QuickSearch';
@@ -180,6 +181,9 @@ export default function CareersPage() {
             );
           })}
         </section>
+        <div className="mx-auto max-w-7xl px-6 pb-12 text-center">
+          <InternalPortalLink targetPath="/employee/workspace" label="Staff & HR Internal Portal" />
+        </div>
       </main>
 
       <Footer />

@@ -1,4 +1,5 @@
 import { Navbar } from '@/components/Navbar';
+import { InternalPortalLink } from '@/components/InternalPortalLink';
 import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
 import { QuickSearchModal } from '@/components/QuickSearch';
@@ -33,6 +34,9 @@ export default function OffPlanPage() {
 
         {/* Off Plan Grid */}
         <OffPlanShowcase projects={OFF_PLAN_PROJECTS} />
+        <div className="mx-auto max-w-7xl px-6 pb-12 text-center">
+          <InternalPortalLink targetPath="/sales" label="Internal Sales & Off-Plan Portal" />
+        </div>
       </main>
 
       <Footer />
