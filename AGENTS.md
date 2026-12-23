@@ -21,9 +21,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 <!-- AEGIS:METRICS:START -->
-**AEGIS V6.1 Live Telemetry** (generated `2026-12-20T22:19:56.320Z`)
-- **Symbols Indexed:** 16529 across 6901 files
-- **Architecture:** 799 OOP classes | 1617 FP functions | 2439 React components | 143 Prisma models
-- **AI Actors:** 266 total (12 Directors, 133 Subagents, 121 Zoe Business Assistants)
-- **RUP Triads:** 488 actions | 0 domain objects | 488 linked symbols
+**AEGIS V6.1 Live Telemetry** (generated `2026-12-22T21:22:09.492Z`)
+- **Symbols Indexed:** 16613 across 6953 files
+- **Architecture:** 807 OOP classes | 1630 FP functions | 2454 React components | 143 Prisma models
+- **AI Actors:** 1684 total (12 Directors, 134 Subagents, 1538 Zoe Business Assistants)
+- **RUP Triads:** 503 actions | 0 domain objects | 503 linked symbols
 <!-- AEGIS:METRICS:END -->
