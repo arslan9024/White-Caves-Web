@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { buildLindaWhatsAppUrl, computePdcEjariBreakdown } from '@/utils/currencyConversion.fp';
 import { Dh2LeadCaptureForm } from '@/components/seo/Dh2LeadCaptureForm';
@@ -7,7 +7,7 @@ interface PageProps {
   params: Promise<{ cluster: string; layout: string }>;
 }
 
-export default async function Dh2ClusterLayoutPage({ params }: PageProps) {
+async function Dh2ClusterLayoutContent({ params }: PageProps) {
   const { cluster, layout } = await params;
   const cleanCluster = decodeURIComponent(cluster).replace(/-/g, ' ');
   const cleanLayout = decodeURIComponent(layout).replace(/-/g, ' ');
@@ -51,5 +51,13 @@ export default async function Dh2ClusterLayoutPage({ params }: PageProps) {
 
       <Dh2LeadCaptureForm cluster={cleanCluster} layout={cleanLayout} />
     </main>
+  );
+}
+
+export default function Dh2ClusterLayoutPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-5xl px-6 py-12 text-slate-500">Loading layout...</main>}>
+      <Dh2ClusterLayoutContent params={params} />
+    </Suspense>
   );
 }

@@ -6,23 +6,29 @@ import { QuickSearchModal } from '@/components/QuickSearch';
 import { PropertyDirectory } from '@/components/Directory/PropertyDirectory';
 import { fetchVerifiedInventory } from '@/lib/inventoryApi';
 
+export const instant = false;
+
 export const metadata = {
   title: 'Luxury Properties for Sale & Rent in Dubai | White Caves',
   description: 'Explore the complete verified collection of ultra-prime villas, waterfront penthouses, and branded residences across Dubai.',
 };
 
-async function PropertyDirectoryLoader({ areaId }: { areaId?: string }) {
-  const verifiedProperties = await fetchVerifiedInventory(areaId ? { areaId } : undefined);
-  return <PropertyDirectory initialProperties={verifiedProperties} initialAreaId={areaId} />;
-}
-
-export default async function PropertiesPage({
+async function PropertyDirectoryLoader({
   searchParams,
 }: {
   searchParams?: Promise<{ areaId?: string }>;
 }) {
   const resolvedParams = searchParams ? await searchParams : undefined;
   const areaId = resolvedParams?.areaId;
+  const verifiedProperties = await fetchVerifiedInventory(areaId ? { areaId } : undefined);
+  return <PropertyDirectory initialProperties={verifiedProperties} initialAreaId={areaId} />;
+}
+
+export default function PropertiesPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ areaId?: string }>;
+}) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#E31E24] selection:text-zinc-900 dark:text-white">
       <Navbar />
@@ -51,7 +57,7 @@ export default async function PropertiesPage({
             </div>
           }
         >
-          <PropertyDirectoryLoader areaId={areaId} />
+          <PropertyDirectoryLoader searchParams={searchParams} />
         </Suspense>
       </main>
 

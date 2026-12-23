@@ -1,5 +1,5 @@
 // White-Caves-Web/src/app/damac-hills-2/[cluster]/page.tsx (< 350 lines | AEG-042 & AEG-043-P)
-import React from 'react';
+import React, { Suspense } from 'react';
 
 export interface PublicPropertyProjection {
   readonly propertyId: string;
@@ -44,11 +44,7 @@ async function fetchClusterListings(cluster: string): Promise<readonly PublicPro
   return assertZeroPrivateFields(raw);
 }
 
-export default async function DamacHills2ClusterPage({
-  params,
-}: {
-  params: Promise<{ cluster: string }>;
-}) {
+async function ClusterContent({ params }: { params: Promise<{ cluster: string }> }) {
   const { cluster } = await params;
   const listings = await fetchClusterListings(cluster);
 
@@ -95,5 +91,17 @@ export default async function DamacHills2ClusterPage({
         ))}
       </section>
     </main>
+  );
+}
+
+export default function DamacHills2ClusterPage({
+  params,
+}: {
+  params: Promise<{ cluster: string }>;
+}) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-6xl px-6 py-12 text-slate-500">Loading cluster listings...</main>}>
+      <ClusterContent params={params} />
+    </Suspense>
   );
 }

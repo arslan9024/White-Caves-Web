@@ -1,11 +1,14 @@
+import React, { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { buildInternalPortalUrl, DEFAULT_INTERNAL_PORTAL_PATH } from '@/lib/portalRedirect.fp';
+
+export const instant = false;
 
 interface GoInternalPageProps {
   readonly searchParams?: Promise<{ readonly to?: string }>;
 }
 
-export default async function GoInternalPage({ searchParams }: GoInternalPageProps) {
+async function GoInternalRedirect({ searchParams }: GoInternalPageProps) {
   const params = searchParams ? await searchParams : undefined;
   const targetPath = params?.to || DEFAULT_INTERNAL_PORTAL_PATH;
   const targetUrl = buildInternalPortalUrl(targetPath);
@@ -22,5 +25,13 @@ export default async function GoInternalPage({ searchParams }: GoInternalPagePro
         <code>{targetPath}</code>.
       </p>
     </main>
+  );
+}
+
+export default function GoInternalPage({ searchParams }: GoInternalPageProps) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-xl px-6 py-16 text-center text-sm text-slate-500">Redirecting...</main>}>
+      <GoInternalRedirect searchParams={searchParams} />
+    </Suspense>
   );
 }
