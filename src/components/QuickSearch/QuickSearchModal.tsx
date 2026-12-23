@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, X, ArrowRight, MessageCircle } from 'lucide-react';
 import { WHATSAPP_LINK } from '@/data/nav.data';
+import { fetchDubaiAreas, type DubaiAreaDto } from '@/lib/inventoryApi';
 import {
   POPULAR_SEARCH_DESTINATIONS,
   type QuickSearchDestination,
@@ -13,6 +14,7 @@ export const QuickSearchModal = () => {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [dubaiAreas, setDubaiAreas] = useState<DubaiAreaDto[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Keyboard shortcut Ctrl + K or Cmd + K
@@ -32,14 +34,21 @@ export const QuickSearchModal = () => {
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => inputRef.current?.focus(), 40);
+      if (dubaiAreas.length === 0) {
+        void fetchDubaiAreas().then((areas) => {
+          if (areas.length > 0) setDubaiAreas(areas.slice(0, 8));
+        });
+      }
       return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  }, [isOpen, dubaiAreas.length]);
 
-  const handleInventorySearch = (searchTerm: string, communitySlug?: string) => {
+  const handleInventorySearch = (searchTerm: string, communitySlug?: string, areaId?: string) => {
     const trimmed = searchTerm.trim();
-    if (!trimmed && !communitySlug) return;
-    if (communitySlug) {
+    if (!trimmed && !communitySlug && !areaId) return;
+    if (areaId) {
+      router.push(`/properties?areaId=${encodeURIComponent(areaId)}`);
+    } else if (communitySlug) {
       router.push(`/properties?community=${encodeURIComponent(communitySlug)}`);
     } else {
       router.push(`/properties?q=${encodeURIComponent(trimmed)}`);
@@ -160,6 +169,16 @@ export const QuickSearchModal = () => {
                     className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-[#E31E24] hover:border-[#E31E24] hover:text-white transition-all duration-200"
                   >
                     {dest.label}
+                  </button>
+                ))}
+                {dubaiAreas.map((area) => (
+                  <button
+                    key={area.id}
+                    type="button"
+                    onClick={() => handleInventorySearch(area.name, undefined, area.id)}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-[#E31E24] hover:border-[#E31E24] hover:text-white transition-all duration-200"
+                  >
+                    {area.name}
                   </button>
                 ))}
               </div>

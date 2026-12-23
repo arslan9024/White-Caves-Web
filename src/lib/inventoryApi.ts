@@ -71,14 +71,40 @@ export function mapServerPropertyToWebProperty(raw: ServerPropertyRecord, idx = 
   };
 }
 
+export interface DubaiAreaDto {
+  id: string;
+  slug: string;
+  name: string;
+  nameAr?: string | null;
+  zone?: string | null;
+}
+
+export async function fetchDubaiAreas(): Promise<DubaiAreaDto[]> {
+  try {
+    const res = await fetch(`${SERVER_API_BASE_URL}/api/dubai-areas`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(1500),
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    return Array.isArray(json?.data) ? json.data : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchVerifiedInventory(options?: {
   featuredOnly?: boolean;
+  areaId?: string;
 }): Promise<Property[]> {
   const fallback = options?.featuredOnly ? FEATURED_PROPERTIES : ALL_PROPERTIES;
   try {
+    const areaParam = options?.areaId ? `&areaId=${encodeURIComponent(options.areaId)}` : '';
     const endpoint = options?.featuredOnly
       ? `${SERVER_API_BASE_URL}/api/homepage/data`
-      : `${SERVER_API_BASE_URL}/api/properties?pageSize=50`;
+      : `${SERVER_API_BASE_URL}/api/properties?pageSize=50${areaParam}`;
 
     const res = await fetch(endpoint, {
       method: 'GET',

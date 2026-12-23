@@ -20,7 +20,7 @@ import { PropertyCard } from '@/components/Properties/PropertyCard';
 import { CommunityLeadCaptureForm } from '@/components/seo/CommunityLeadCaptureForm';
 import { COMMUNITIES } from '@/components/AreaGuides/areaGuides.data';
 import { ALL_PROPERTIES } from '@/data/all-properties.data';
-import { fetchVerifiedInventory } from '@/lib/inventoryApi';
+import { fetchDubaiAreas, fetchVerifiedInventory } from '@/lib/inventoryApi';
 import { WHATSAPP_LINK } from '@/data/nav.data';
 
 interface CommunityGuidePageProps {
@@ -129,11 +129,17 @@ async function CommunityGuideContent({ params }: { params: Promise<{ slug: strin
     keyClusters: ['Phase 1', 'Phase 2', 'Waterfront'],
   };
 
-  const allInventory = await fetchVerifiedInventory();
-  const keyword = community.name.replace('Life in ', '').split(' ')[0].toLowerCase();
-  const matchingProperties = allInventory.filter((p) =>
-    p.location.toLowerCase().includes(keyword)
+  const areas = await fetchDubaiAreas();
+  const matchedArea = areas.find(
+    (a) => a.slug === slug || a.name.toLowerCase() === community.name.replace('Life in ', '').toLowerCase()
   );
+  const allInventory = await fetchVerifiedInventory(
+    matchedArea ? { areaId: matchedArea.id } : undefined
+  );
+  const keyword = community.name.replace('Life in ', '').split(' ')[0].toLowerCase();
+  const matchingProperties = matchedArea
+    ? allInventory
+    : allInventory.filter((p) => p.location.toLowerCase().includes(keyword));
   const displayProperties =
     matchingProperties.length > 0 ? matchingProperties : ALL_PROPERTIES.slice(0, 3);
 
