@@ -7,11 +7,27 @@ interface PageProps {
   params: Promise<{ cluster: string; layout: string }>;
 }
 
+async function fetchLiveClusterRentAed(cluster: string): Promise<number> {
+  try {
+    const serverBase = process.env.INTERNAL_API_URL ?? 'http://127.0.0.1:5000';
+    const res = await fetch(
+      `${serverBase}/api/public/properties?community=DAMAC_HILLS_2&cluster=${encodeURIComponent(cluster)}`,
+      { next: { revalidate: 60 } }
+    );
+    if (!res.ok) return 95000;
+    const rows = (await res.json()) as ReadonlyArray<{ annualRentOrPriceAed?: number }>;
+    const firstRent = rows.find(r => typeof r.annualRentOrPriceAed === 'number' && r.annualRentOrPriceAed > 0)?.annualRentOrPriceAed;
+    return firstRent ?? 95000;
+  } catch {
+    return 95000;
+  }
+}
+
 async function Dh2ClusterLayoutContent({ params }: PageProps) {
   const { cluster, layout } = await params;
   const cleanCluster = decodeURIComponent(cluster).replace(/-/g, ' ');
   const cleanLayout = decodeURIComponent(layout).replace(/-/g, ' ');
-  const sampleRentAed = 95000;
+  const sampleRentAed = await fetchLiveClusterRentAed(cluster);
   const breakdown = computePdcEjariBreakdown(sampleRentAed, 4, false);
   const waUrl = buildLindaWhatsAppUrl({
     cluster: cleanCluster,
