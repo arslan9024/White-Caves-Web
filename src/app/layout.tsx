@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/siteUrl";
 import { Inter, Outfit } from "next/font/google";
 import { ThemeProvider } from "../components/Theme";
+import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -58,6 +59,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
         <ThemeProvider attribute="class" defaultTheme="light" storageKey="wc-theme" disableTransitionOnChange={false}>
+          <OrganizationJsonLd />
           {children}
         </ThemeProvider>
       </body>

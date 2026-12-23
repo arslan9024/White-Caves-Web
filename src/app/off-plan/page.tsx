@@ -4,6 +4,7 @@ import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
 import { QuickSearchModal } from '@/components/QuickSearch';
 import { OffPlanShowcase } from '@/components/OffPlan/OffPlanShowcase';
+import { OffPlanPaymentVisualizer } from '@/components/OffPlan/OffPlanPaymentVisualizer';
 import { OFF_PLAN_PROJECTS } from '@/data/offplan.data';
 
 export const metadata = {
@@ -34,6 +35,7 @@ export default function OffPlanPage() {
 
         {/* Off Plan Grid */}
         <OffPlanShowcase projects={OFF_PLAN_PROJECTS} />
+        <OffPlanPaymentVisualizer />
         <div className="mx-auto max-w-7xl px-6 pb-12 text-center">
           <InternalPortalLink targetPath="/sales" label="Internal Sales & Off-Plan Portal" />
         </div>

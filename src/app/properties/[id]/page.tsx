@@ -20,6 +20,8 @@ import { WhatsAppConciergePill } from '@/components/Concierge';
 import { QuickSearchModal } from '@/components/QuickSearch';
 import { TruCheckBadge } from '@/components/Properties/TruCheckBadge';
 import { PropertyCard } from '@/components/Properties/PropertyCard';
+import { InstantViewingScheduler } from '@/components/Properties/InstantViewingScheduler';
+import { PropertyFactSheetButton } from '@/components/Properties/PropertyFactSheetButton';
 import { ALL_PROPERTIES } from '@/data/all-properties.data';
 import { fetchVerifiedInventory } from '@/lib/inventoryApi';
 import { buildRealEstateListingJsonLd } from '@/lib/realEstateJsonLd';
@@ -254,6 +256,10 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
             </div>
           </div>
         </section>
+
+        <PropertyFactSheetButton />
+
+        <InstantViewingScheduler propertyTitle={property.title} propertyId={property.id} />
 
         {/* Similar Properties */}
         {similarProperties.length > 0 && (
