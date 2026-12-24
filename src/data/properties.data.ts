@@ -15,6 +15,7 @@ export const FEATURED_PROPERTIES: Property[] = [
     featured: true,
     dldValidated: true,
     images: ['/images/dubai-skyline.jpg'],
+    virtualTourUrl: 'https://my.matterport.com/show/?m=SxQL3iGyoDo',
   },
   {
     id: 'prop-2',
@@ -30,6 +31,7 @@ export const FEATURED_PROPERTIES: Property[] = [
     featured: true,
     dldValidated: true,
     images: ['/images/dubai-skyline.jpg'],
+    virtualTourUrl: 'https://kuula.co/share/collection/7l2k3',
   },
   {
     id: 'prop-3',

@@ -16,4 +16,5 @@ export interface Property {
   cheques?: number;
   cluster?: string;
   furnished?: boolean;
+  virtualTourUrl?: string;
 }

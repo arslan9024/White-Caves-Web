@@ -7,9 +7,14 @@ import { NavLinks } from './NavLinks';
 import { MobileDrawer } from './MobileDrawer';
 import { ThemeToggle } from '../Theme';
 import { BrandLogo } from '../Brand';
+import { useLocale } from '../../i18n/LocaleContext';
+import { useCurrency } from '../CurrencyUnitBar/CurrencyContext';
+import { SUPPORTED_CURRENCIES, type SupportedCurrency } from '../CurrencyUnitBar/currencyUnit.data';
 
 export const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { locale, setLocale } = useLocale();
+  const { currency, setCurrency } = useCurrency();
 
   return (
     <>
@@ -20,7 +25,29 @@ export const Navbar = () => {
         <NavLinks links={NAV_LINKS} className="hidden md:flex" />
 
         {/* CTAs & Theme Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <select
+            aria-label="Select currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value as SupportedCurrency)}
+            className="hidden sm:inline-flex h-8 px-2 text-xs font-semibold rounded-md border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none"
+          >
+            {SUPPORTED_CURRENCIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={() => setLocale(locale === 'en' ? 'ar' : 'en')}
+            aria-label="Toggle language"
+            className="h-8 px-2.5 text-xs font-semibold rounded-md border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition"
+          >
+            {locale === 'en' ? 'العربية' : 'EN'}
+          </button>
+
           <ThemeToggle />
 
           <a

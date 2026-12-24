@@ -22,6 +22,7 @@ import { TruCheckBadge } from '@/components/Properties/TruCheckBadge';
 import { PropertyCard } from '@/components/Properties/PropertyCard';
 import { InstantViewingScheduler } from '@/components/Properties/InstantViewingScheduler';
 import { PropertyFactSheetButton } from '@/components/Properties/PropertyFactSheetButton';
+import { VirtualTourEmbed } from '@/components/Properties/VirtualTourEmbed';
 import { ALL_PROPERTIES } from '@/data/all-properties.data';
 import { fetchVerifiedInventory } from '@/lib/inventoryApi';
 import { buildRealEstateListingJsonLd } from '@/lib/realEstateJsonLd';
@@ -214,6 +215,8 @@ async function PropertyDetailContent({ params }: { params: Promise<{ id: string 
             </div>
           </div>
         </div>
+
+        <VirtualTourEmbed url={property.virtualTourUrl} title={property.title} />
 
         {/* Statutory Acquisition Cost & UAE Mortgage Breakdown */}
         <section className="rounded-2xl p-8 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-zinc-800/80">
