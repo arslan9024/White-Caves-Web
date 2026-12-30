@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { MaskedInternalGate } from '@/components/MaskedInternalGate';
 import { ArrowRight, BarChart3, BookOpen, FileText, TrendingUp } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -104,6 +105,12 @@ export default function MarketReportPage() {
             </Link>
           </div>
         </div>
+
+        <MaskedInternalGate
+          title="Internal DLD & Portfolio Yield Analytics"
+          maskedSummary="Live transaction velocity, cap-rate benchmarks, and unit-level yield projections are restricted to authenticated White Caves portal members."
+          targetPath="/dashboard"
+        />
       </main>
       <Footer />
     </div>
