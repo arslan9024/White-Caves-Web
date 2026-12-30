@@ -1,8 +1,6 @@
 import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
 
-export const runtime = 'edge';
-
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 const DEFAULT_TITLE = 'White Caves Real Estate LLC';
