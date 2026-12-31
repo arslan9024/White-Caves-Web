@@ -33,9 +33,7 @@
       "post": {
         "summary": "Process User Message",
         "description": "Send a user message to the AI chatbot and receive an intelligent response with property recommendations",
-        "tags": [
-          "Chatbot"
-        ],
+        "tags": ["Chatbot"],
         "operationId": "processMessage",
         "requestBody": {
           "required": true,
@@ -90,9 +88,7 @@
     "/api/aegis/feature-bridge": {
       "get": {
         "summary": "List AEG-112 Zoe -> AEGIS Feature Bridge tickets",
-        "tags": [
-          "AEGIS"
-        ],
+        "tags": ["AEGIS"],
         "responses": {
           "200": {
             "description": "Queued and active feature bridge tickets"
@@ -101,9 +97,7 @@
       },
       "post": {
         "summary": "Submit an AEG-112 Zoe -> AEGIS Feature Bridge bottleneck ticket",
-        "tags": [
-          "AEGIS"
-        ],
+        "tags": ["AEGIS"],
         "responses": {
           "201": {
             "description": "Created and auto-routed feature bridge ticket"
@@ -117,9 +111,7 @@
     "/api/aegis/feature-bridge/{id}": {
       "patch": {
         "summary": "Update AEG-112 Feature Bridge ticket triage status (QUEUED -> IN_PROGRESS -> SHIPPED)",
-        "tags": [
-          "AEGIS"
-        ],
+        "tags": ["AEGIS"],
         "responses": {
           "200": {
             "description": "Updated feature bridge ticket"
@@ -137,9 +129,7 @@
       "get": {
         "summary": "Get Conversation History",
         "description": "Retrieve the complete history of a conversation including all messages and bot responses",
-        "tags": [
-          "Chatbot"
-        ],
+        "tags": ["Chatbot"],
         "operationId": "getConversationHistory",
         "parameters": [
           {
@@ -199,9 +189,7 @@
       "post": {
         "summary": "Score Lead Quality",
         "description": "Calculate a lead quality score based on conversation engagement and property interest indicators",
-        "tags": [
-          "Chatbot"
-        ],
+        "tags": ["Chatbot"],
         "operationId": "scoreLeadQuality",
         "parameters": [
           {
@@ -231,9 +219,7 @@
       "post": {
         "summary": "Assign Best Agent for Lead",
         "description": "Find and assign the best-matching agent for a given lead based on expertise, capacity, and performance",
-        "tags": [
-          "Agent Assignment"
-        ],
+        "tags": ["Agent Assignment"],
         "operationId": "assignAgent",
         "requestBody": {
           "required": true,
@@ -276,9 +262,7 @@
       "get": {
         "summary": "Get Agent Details",
         "description": "Retrieve detailed information about a specific agent",
-        "tags": [
-          "Agent Management"
-        ],
+        "tags": ["Agent Management"],
         "operationId": "getAgent",
         "parameters": [
           {
@@ -311,9 +295,7 @@
       "post": {
         "summary": "Send Notification",
         "description": "Send a notification to a user via email, SMS, or push notification",
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "operationId": "sendNotification",
         "requestBody": {
           "required": true,
@@ -346,9 +328,7 @@
       "get": {
         "summary": "Get User Notifications",
         "description": "Retrieve notification history for a specific user",
-        "tags": [
-          "Notifications"
-        ],
+        "tags": ["Notifications"],
         "operationId": "getUserNotifications",
         "parameters": [
           {
@@ -389,9 +369,7 @@
       "get": {
         "summary": "Get Dashboard Data",
         "description": "Retrieve comprehensive dashboard metrics and analytics",
-        "tags": [
-          "Dashboard"
-        ],
+        "tags": ["Dashboard"],
         "operationId": "getDashboardData",
         "responses": {
           "200": {
@@ -411,9 +389,7 @@
       "get": {
         "summary": "Get Market Analytics",
         "description": "Retrieve market trends, pricing analytics, and property statistics",
-        "tags": [
-          "Dashboard"
-        ],
+        "tags": ["Dashboard"],
         "operationId": "getMarketAnalytics",
         "parameters": [
           {
@@ -422,12 +398,7 @@
             "description": "Time period for analytics (week, month, quarter, year)",
             "schema": {
               "type": "string",
-              "enum": [
-                "week",
-                "month",
-                "quarter",
-                "year"
-              ],
+              "enum": ["week", "month", "quarter", "year"],
               "default": "month"
             }
           }
@@ -464,9 +435,7 @@
       "get": {
         "summary": "Health Check",
         "description": "Check API server health status",
-        "tags": [
-          "System"
-        ],
+        "tags": ["System"],
         "operationId": "healthCheck",
         "responses": {
           "200": {
@@ -498,9 +467,7 @@
       "post": {
         "summary": "Execute Actor Rank Mobility",
         "description": "Promote, demote, or transfer an internal Actor with 1-12-9-12-9 capacity guardrails, AEG-002 Floor_13/MD/Zoe protection, and JIT Workstation lifecycle.",
-        "tags": [
-          "Ontology"
-        ],
+        "tags": ["Ontology"],
         "operationId": "executeActorMobility",
         "requestBody": {
           "required": true,
@@ -508,22 +475,14 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "employeeId",
-                  "action",
-                  "targetObjectId"
-                ],
+                "required": ["employeeId", "action", "targetObjectId"],
                 "properties": {
                   "employeeId": {
                     "type": "string"
                   },
                   "action": {
                     "type": "string",
-                    "enum": [
-                      "PROMOTE_ACTOR",
-                      "DEMOTE_ACTOR",
-                      "TRANSFER_ACTOR"
-                    ]
+                    "enum": ["PROMOTE_ACTOR", "DEMOTE_ACTOR", "TRANSFER_ACTOR"]
                   },
                   "targetObjectId": {
                     "type": "string"
@@ -558,9 +517,7 @@
       "get": {
         "summary": "Get Lead Deduplication & Quarantine Review Queue",
         "description": "Returns masked duplicate phone collision clusters and classified phone_quarantined leads (AEG-051 CONFIDENTIAL).",
-        "tags": [
-          "Leads"
-        ],
+        "tags": ["Leads"],
         "operationId": "getLeadDedupeQueue",
         "parameters": [
           {
@@ -607,9 +564,7 @@
       "post": {
         "summary": "Merge Duplicate Lead Collision Cluster",
         "description": "Merges duplicate lead records into the canonical survivor, preserving deal history and roles.",
-        "tags": [
-          "Leads"
-        ],
+        "tags": ["Leads"],
         "operationId": "mergeLeadDedupeCluster",
         "requestBody": {
           "required": true,
@@ -617,10 +572,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "survivorId",
-                  "duplicateIds"
-                ],
+                "required": ["survivorId", "duplicateIds"],
                 "properties": {
                   "survivorId": {
                     "type": "string",
@@ -661,9 +613,7 @@
       "post": {
         "summary": "Resolve Quarantined Lead Phone Record",
         "description": "Recovers or archives a phone_quarantined lead record with fail-closed validation.",
-        "tags": [
-          "Leads"
-        ],
+        "tags": ["Leads"],
         "operationId": "resolveQuarantinedLead",
         "requestBody": {
           "required": true,
@@ -671,10 +621,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "leadId",
-                  "action"
-                ],
+                "required": ["leadId", "action"],
                 "properties": {
                   "leadId": {
                     "type": "string",
@@ -682,10 +629,7 @@
                   },
                   "action": {
                     "type": "string",
-                    "enum": [
-                      "RECOVER",
-                      "ARCHIVE"
-                    ]
+                    "enum": ["RECOVER", "ARCHIVE"]
                   },
                   "overridePhone": {
                     "type": "string"
@@ -716,9 +660,7 @@
     "/whatsapp/fleet/snapshot": {
       "get": {
         "summary": "Get Canonical WhatsApp Fleet Snapshot",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "getWhatsAppFleetSnapshot",
         "responses": {
           "200": {
@@ -748,9 +690,7 @@
     "/whatsapp/fleet/health": {
       "get": {
         "summary": "Get WhatsApp Fleet Health Telemetry",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "getWhatsAppFleetHealth",
         "responses": {
           "200": {
@@ -773,9 +713,7 @@
     "/whatsapp/fleet/master/recover": {
       "post": {
         "summary": "Trigger 5-Layer Primary Master Recovery",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "recoverWhatsAppMaster",
         "responses": {
           "200": {
@@ -798,9 +736,7 @@
     "/whatsapp/fleet/sims": {
       "post": {
         "summary": "Register Dynamic Fleet SIM",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "registerWhatsAppFleetSim",
         "responses": {
           "201": {
@@ -823,9 +759,7 @@
     "/whatsapp/fleet/{phoneDigits}/pair": {
       "post": {
         "summary": "Request 8-Digit Pairing Code for SIM",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "pairWhatsAppFleetSim",
         "parameters": [
           {
@@ -858,9 +792,7 @@
     "/whatsapp/fleet/{phoneDigits}/reconnect": {
       "post": {
         "summary": "Reconnect Specific Fleet SIM",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "reconnectWhatsAppFleetSim",
         "parameters": [
           {
@@ -893,9 +825,7 @@
     "/whatsapp/fleet/roles": {
       "get": {
         "summary": "List Fleet SIM Role Policies",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "listWhatsAppFleetRoles",
         "responses": {
           "200": {
@@ -918,9 +848,7 @@
     "/api/ai/agents/dispatch": {
       "post": {
         "summary": "Dispatch Zoe Agent Task",
-        "tags": [
-          "AI"
-        ],
+        "tags": ["AI"],
         "operationId": "dispatchZoeAgentTaskApi",
         "responses": {
           "200": {
@@ -937,9 +865,7 @@
     "/api/ai/agents/telemetry": {
       "get": {
         "summary": "Get Zoe Agent Telemetry",
-        "tags": [
-          "AI"
-        ],
+        "tags": ["AI"],
         "operationId": "getZoeAgentTelemetryApi",
         "responses": {
           "200": {
@@ -956,9 +882,7 @@
     "/api/aurora/monitoring/health": {
       "get": {
         "summary": "Get Aurora Technical Health Telemetry",
-        "tags": [
-          "Aurora"
-        ],
+        "tags": ["Aurora"],
         "operationId": "getAuroraMonitoringHealth",
         "responses": {
           "200": {
@@ -975,9 +899,7 @@
     "/api/auth/linkedin/init": {
       "post": {
         "summary": "Initialize LinkedIn OAuth Login Flow",
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "operationId": "initLinkedInAuth",
         "responses": {
           "200": {
@@ -989,9 +911,7 @@
     "/api/auth/uaepass/initiate": {
       "get": {
         "summary": "Initiate UAE Pass OAuth Flow",
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "operationId": "initiateUaePassAuth",
         "responses": {
           "200": {
@@ -1003,9 +923,7 @@
     "/api/captain/dashboard": {
       "get": {
         "summary": "Get Captain Agent Dashboard",
-        "tags": [
-          "Captain"
-        ],
+        "tags": ["Captain"],
         "operationId": "getCaptainDashboard",
         "responses": {
           "200": {
@@ -1022,9 +940,7 @@
     "/api/captain/verify-unlock": {
       "post": {
         "summary": "Verify Captain Unlock Code",
-        "tags": [
-          "Captain"
-        ],
+        "tags": ["Captain"],
         "operationId": "verifyCaptainUnlock",
         "responses": {
           "200": {
@@ -1041,9 +957,7 @@
     "/api/captain/leads/{leadId}/availability": {
       "patch": {
         "summary": "Update Captain Lead Availability",
-        "tags": [
-          "Captain"
-        ],
+        "tags": ["Captain"],
         "operationId": "updateCaptainLeadAvailability",
         "parameters": [
           {
@@ -1070,9 +984,7 @@
     "/api/captain/profile": {
       "patch": {
         "summary": "Update Captain Profile",
-        "tags": [
-          "Captain"
-        ],
+        "tags": ["Captain"],
         "operationId": "updateCaptainProfile",
         "responses": {
           "200": {
@@ -1089,9 +1001,7 @@
     "/api/henry/ocr/emirates-id": {
       "post": {
         "summary": "OCR Extract Emirates ID",
-        "tags": [
-          "Henry"
-        ],
+        "tags": ["Henry"],
         "operationId": "henryOcrEmiratesId",
         "responses": {
           "200": {
@@ -1108,9 +1018,7 @@
     "/api/henry/records": {
       "get": {
         "summary": "List Henry Document Records",
-        "tags": [
-          "Henry"
-        ],
+        "tags": ["Henry"],
         "operationId": "listHenryRecords",
         "responses": {
           "200": {
@@ -1125,9 +1033,7 @@
       },
       "post": {
         "summary": "Create Henry Document Record",
-        "tags": [
-          "Henry"
-        ],
+        "tags": ["Henry"],
         "operationId": "createHenryRecord",
         "responses": {
           "201": {
@@ -1144,9 +1050,7 @@
     "/api/henry/records/{id}": {
       "delete": {
         "summary": "Delete Henry Document Record",
-        "tags": [
-          "Henry"
-        ],
+        "tags": ["Henry"],
         "operationId": "deleteHenryRecord",
         "parameters": [
           {
@@ -1173,9 +1077,7 @@
     "/api/henry/records/{id}/sign": {
       "post": {
         "summary": "Sign Henry Document Record",
-        "tags": [
-          "Henry"
-        ],
+        "tags": ["Henry"],
         "operationId": "signHenryRecord",
         "parameters": [
           {
@@ -1202,9 +1104,7 @@
     "/api/henry/compliance/check": {
       "post": {
         "summary": "Run Henry Compliance Check",
-        "tags": [
-          "Henry"
-        ],
+        "tags": ["Henry"],
         "operationId": "runHenryComplianceCheck",
         "responses": {
           "200": {
@@ -1221,9 +1121,7 @@
     "/api/henry/ai/extract": {
       "post": {
         "summary": "AI Extract Document Fields",
-        "tags": [
-          "Henry"
-        ],
+        "tags": ["Henry"],
         "operationId": "henryAiExtract",
         "responses": {
           "200": {
@@ -1240,9 +1138,7 @@
     "/api/hr/offers": {
       "get": {
         "summary": "List HR Job Offers",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "listHrOffers",
         "responses": {
           "200": {
@@ -1257,9 +1153,7 @@
       },
       "post": {
         "summary": "Create HR Job Offer",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "createHrOffer",
         "responses": {
           "201": {
@@ -1276,9 +1170,7 @@
     "/api/hr/offers/{id}/transition": {
       "post": {
         "summary": "Transition HR Job Offer Status",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "transitionHrOffer",
         "parameters": [
           {
@@ -1305,9 +1197,7 @@
     "/api/hr/offers/render-preview": {
       "post": {
         "summary": "Render HR Offer Letter Preview",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "renderHrOfferPreview",
         "responses": {
           "200": {
@@ -1324,9 +1214,7 @@
     "/api/hr/offers/{id}/pdf": {
       "get": {
         "summary": "Download HR Offer Letter PDF",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "getHrOfferPdf",
         "parameters": [
           {
@@ -1353,9 +1241,7 @@
     "/api/public/hr-offers": {
       "get": {
         "summary": "Public HR Offers Base Route",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "getPublicHrOffersBase",
         "responses": {
           "200": {
@@ -1367,9 +1253,7 @@
     "/api/public/hr-offers/{token}": {
       "get": {
         "summary": "Get Public HR Offer by Token",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "getPublicHrOffer",
         "parameters": [
           {
@@ -1391,9 +1275,7 @@
     "/api/public/hr-offers/{token}/respond": {
       "post": {
         "summary": "Respond to Public HR Offer",
-        "tags": [
-          "HR"
-        ],
+        "tags": ["HR"],
         "operationId": "respondPublicHrOffer",
         "parameters": [
           {
@@ -1415,9 +1297,7 @@
     "/api/leads": {
       "get": {
         "summary": "Leads API Base Route",
-        "tags": [
-          "Leads"
-        ],
+        "tags": ["Leads"],
         "operationId": "listLeadsBase",
         "responses": {
           "200": {
@@ -1434,9 +1314,7 @@
     "/api/profile/me": {
       "get": {
         "summary": "Get Current User Profile",
-        "tags": [
-          "Profile"
-        ],
+        "tags": ["Profile"],
         "operationId": "getMyProfile",
         "responses": {
           "200": {
@@ -1451,9 +1329,7 @@
       },
       "patch": {
         "summary": "Update Current User Profile",
-        "tags": [
-          "Profile"
-        ],
+        "tags": ["Profile"],
         "operationId": "updateMyProfile",
         "responses": {
           "200": {
@@ -1470,9 +1346,7 @@
     "/api/profile/me/avatar": {
       "post": {
         "summary": "Upload Current User Avatar",
-        "tags": [
-          "Profile"
-        ],
+        "tags": ["Profile"],
         "operationId": "uploadMyAvatar",
         "responses": {
           "200": {
@@ -1487,9 +1361,7 @@
       },
       "delete": {
         "summary": "Delete Current User Avatar",
-        "tags": [
-          "Profile"
-        ],
+        "tags": ["Profile"],
         "operationId": "deleteMyAvatar",
         "responses": {
           "200": {
@@ -1506,9 +1378,7 @@
     "/api/aegis/ontology/actors": {
       "get": {
         "summary": "Ontology Actors Base Route",
-        "tags": [
-          "Ontology"
-        ],
+        "tags": ["Ontology"],
         "operationId": "listOntologyActors",
         "responses": {
           "200": {
@@ -1525,9 +1395,7 @@
     "/api/aegis/ontology/actors/mobility": {
       "post": {
         "summary": "Execute Actor Rank Mobility",
-        "tags": [
-          "Ontology"
-        ],
+        "tags": ["Ontology"],
         "operationId": "executeActorMobilityApi",
         "responses": {
           "200": {
@@ -1544,9 +1412,7 @@
     "/api/aegis/ontology/actors/{actorId}/mobility-history": {
       "get": {
         "summary": "Get Actor Mobility Audit History",
-        "tags": [
-          "Ontology"
-        ],
+        "tags": ["Ontology"],
         "operationId": "getActorMobilityHistory",
         "parameters": [
           {
@@ -1573,9 +1439,7 @@
     "/api/ontology/nodes": {
       "get": {
         "summary": "List Ontology Nodes",
-        "tags": [
-          "Ontology"
-        ],
+        "tags": ["Ontology"],
         "operationId": "listOntologyNodes",
         "responses": {
           "200": {
@@ -1592,9 +1456,7 @@
     "/api/whatsapp/fleet/health": {
       "get": {
         "summary": "Get WhatsApp Fleet Health Telemetry",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "getWhatsAppFleetHealthApi",
         "responses": {
           "200": {
@@ -1611,9 +1473,7 @@
     "/api/whatsapp/fleet/{phoneDigits}/pair": {
       "post": {
         "summary": "Pair WhatsApp Fleet SIM",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "pairWhatsAppFleetSimApi",
         "parameters": [
           {
@@ -1640,9 +1500,7 @@
     "/api/whatsapp/master/status": {
       "get": {
         "summary": "Get WhatsApp Master Status",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "getWhatsAppMasterStatus",
         "responses": {
           "200": {
@@ -1659,9 +1517,7 @@
     "/api/whatsapp/master/chats": {
       "get": {
         "summary": "List WhatsApp Master Chats",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "listWhatsAppMasterChats",
         "responses": {
           "200": {
@@ -1678,9 +1534,7 @@
     "/api/whatsapp/master/chats/{id}/messages": {
       "get": {
         "summary": "List Messages for WhatsApp Chat",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "listWhatsAppChatMessages",
         "parameters": [
           {
@@ -1705,9 +1559,7 @@
       },
       "post": {
         "summary": "Send Message to WhatsApp Chat",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "sendWhatsAppChatMessage",
         "parameters": [
           {
@@ -1734,9 +1586,7 @@
     "/api/whatsapp/master/send": {
       "post": {
         "summary": "Send WhatsApp Master Message",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "sendWhatsAppMasterMessage",
         "responses": {
           "200": {
@@ -1753,9 +1603,7 @@
     "/api/whatsapp/master/react": {
       "post": {
         "summary": "React to WhatsApp Master Message",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "reactWhatsAppMasterMessage",
         "responses": {
           "200": {
@@ -1772,9 +1620,7 @@
     "/api/whatsapp/master/media/{id}": {
       "get": {
         "summary": "Fetch WhatsApp Master Media",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "getWhatsAppMasterMedia",
         "parameters": [
           {
@@ -1801,9 +1647,7 @@
     "/api/whatsapp/master/messages/{id}/react": {
       "post": {
         "summary": "React to Specific WhatsApp Message",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "reactSpecificWhatsAppMessage",
         "parameters": [
           {
@@ -1830,9 +1674,7 @@
     "/api/whatsapp/master/messages/{id}/forward": {
       "post": {
         "summary": "Forward Specific WhatsApp Message",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "forwardSpecificWhatsAppMessage",
         "parameters": [
           {
@@ -1859,9 +1701,7 @@
     "/api/inbox3/drafts": {
       "get": {
         "summary": "List Inbox3 AI Drafts",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "listInbox3Drafts",
         "responses": {
           "200": {
@@ -1878,9 +1718,7 @@
     "/api/inbox3/drafts/{id}/approve": {
       "post": {
         "summary": "Approve Inbox3 AI Draft",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "approveInbox3Draft",
         "parameters": [
           {
@@ -1907,9 +1745,7 @@
     "/api/inbox3/drafts/{id}/reject": {
       "post": {
         "summary": "Reject Inbox3 AI Draft",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "rejectInbox3Draft",
         "parameters": [
           {
@@ -1936,9 +1772,7 @@
     "/api/whatsapp/fleet": {
       "get": {
         "summary": "WhatsApp Fleet API Base Route",
-        "tags": [
-          "WhatsAppFleet"
-        ],
+        "tags": ["WhatsAppFleet"],
         "operationId": "getWhatsAppFleetBase",
         "responses": {
           "200": {
@@ -1955,9 +1789,7 @@
     "/api/whatsapp/master/media": {
       "get": {
         "summary": "WhatsApp Master Media Base Route",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "getWhatsAppMasterMediaBase",
         "responses": {
           "200": {
@@ -1974,9 +1806,7 @@
     "/api/whatsapp/master/messages": {
       "get": {
         "summary": "WhatsApp Master Messages Base Route",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "getWhatsAppMasterMessagesBase",
         "responses": {
           "200": {
@@ -1993,9 +1823,7 @@
     "/api/linda/inbound/route-viewing": {
       "post": {
         "summary": "Route Inbound Viewing Request via Linda",
-        "tags": [
-          "Inbox3"
-        ],
+        "tags": ["Inbox3"],
         "operationId": "routeLindaInboundViewing",
         "responses": {
           "200": {
@@ -2056,12 +1884,7 @@
           },
           "roleTier": {
             "type": "string",
-            "enum": [
-              "SOVEREIGN_MASTER",
-              "MASTER_HELPER",
-              "SERVANT",
-              "HUNTER"
-            ]
+            "enum": ["SOVEREIGN_MASTER", "MASTER_HELPER", "SERVANT", "HUNTER"]
           },
           "status": {
             "type": "string"
@@ -2112,18 +1935,11 @@
           },
           "language": {
             "type": "string",
-            "enum": [
-              "en",
-              "ar"
-            ],
+            "enum": ["en", "ar"],
             "description": "Message language code"
           }
         },
-        "required": [
-          "conversationId",
-          "userMessage",
-          "language"
-        ]
+        "required": ["conversationId", "userMessage", "language"]
       },
       "ConversationResponse": {
         "type": "object",
@@ -2266,11 +2082,7 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "email",
-              "sms",
-              "push"
-            ]
+            "enum": ["email", "sms", "push"]
           },
           "title": {
             "type": "string"
@@ -2279,11 +2091,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "userId",
-          "type",
-          "message"
-        ]
+        "required": ["userId", "type", "message"]
       },
       "Notification": {
         "type": "object",
@@ -2296,11 +2104,7 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "email",
-              "sms",
-              "push"
-            ]
+            "enum": ["email", "sms", "push"]
           },
           "title": {
             "type": "string"
@@ -2310,11 +2114,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "sent",
-              "failed"
-            ]
+            "enum": ["pending", "sent", "failed"]
           },
           "createdAt": {
             "type": "string",

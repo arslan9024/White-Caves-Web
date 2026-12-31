@@ -73,6 +73,11 @@ export async function proxyLeadRequest(
     source: isNonEmptyString(record.source) ? record.source.trim() : defaultSource,
     notes: isNonEmptyString(record.notes) ? record.notes.trim() : undefined,
     utmSource: isNonEmptyString(record.utmSource) ? record.utmSource.trim() : undefined,
+    utmCampaign: isNonEmptyString(record.utmCampaign)
+      ? record.utmCampaign.trim()
+      : isNonEmptyString(record.utm_campaign)
+        ? record.utm_campaign.trim()
+        : undefined,
     socialLeadAttributionTag: isNonEmptyString(record.socialLeadAttributionTag)
       ? record.socialLeadAttributionTag.trim()
       : undefined,
