@@ -1,5 +1,4 @@
-import { describe, it } from 'node:test';
-import assert from 'node:assert/strict';
+import { describe, it, expect } from 'vitest';
 import { buildRealEstateListingJsonLd } from './realEstateJsonLd';
 
 describe('buildRealEstateListingJsonLd', () => {
@@ -15,10 +14,10 @@ describe('buildRealEstateListingJsonLd', () => {
       areaSqFt: 12500,
     });
 
-    assert.equal(ld['@type'], 'RealEstateListing');
-    assert.equal(ld.offers.price, 45_000_000);
-    assert.equal(ld.offers.priceCurrency, 'AED');
-    assert.equal(ld.address?.addressCountry, 'AE');
-    assert.equal(ld.floorSize?.unitCode, 'FTK');
+    expect(ld['@type']).toBe('RealEstateListing');
+    expect(ld.offers.price).toBe(45_000_000);
+    expect(ld.offers.priceCurrency).toBe('AED');
+    expect(ld.address?.addressCountry).toBe('AE');
+    expect(ld.floorSize?.unitCode).toBe('FTK');
   });
 });
