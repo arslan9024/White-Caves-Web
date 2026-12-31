@@ -45,7 +45,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const expectedSecret = process.env.LEAD_WEBHOOK_SECRET;
   if (expectedSecret) {
     const providedSecret = request.headers.get('x-whitecaves-webhook-secret');
-    if (providedSecret && providedSecret !== expectedSecret) {
+    if (!providedSecret || providedSecret !== expectedSecret) {
       return NextResponse.json({ ok: false, error: 'Invalid webhook secret' }, { status: 401 });
     }
   }

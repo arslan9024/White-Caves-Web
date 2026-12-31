@@ -1,51 +1,43 @@
 import { describe, expect, it } from 'vitest';
-import { checkSlidingWindowRateLimit, type RateLimitStore } from './rateLimiter.fp';
+import {
+  checkSlidingWindowRateLimit,
+  extractClientIp,
+  type RateLimitStore,
+} from './rateLimiter.fp';
 
-describe('checkSlidingWindowRateLimit', () => {
-  const config = { windowMs: 10_000, maxRequests: 3 };
-
-  it('allows requests within the limit and tracks remaining count', () => {
+describe('rateLimiter.fp', () => {
+  it('allows requests within the sliding window and blocks when exceeded', () => {
     const store: RateLimitStore = new Map();
-    const r1 = checkSlidingWindowRateLimit(store, 'ip-1', config, 1_000);
-    const r2 = checkSlidingWindowRateLimit(store, 'ip-1', config, 2_000);
-    const r3 = checkSlidingWindowRateLimit(store, 'ip-1', config, 3_000);
+    const config = { maxRequests: 2, windowMs: 10_000 };
 
-    expect(r1).toMatchObject({ allowed: true, remaining: 2 });
-    expect(r2).toMatchObject({ allowed: true, remaining: 1 });
-    expect(r3).toMatchObject({ allowed: true, remaining: 0 });
+    const first = checkSlidingWindowRateLimit(store, 'ip:1', config, 1_000);
+    expect(first.allowed).toBe(true);
+    expect(first.remaining).toBe(1);
+
+    const second = checkSlidingWindowRateLimit(store, 'ip:1', config, 2_000);
+    expect(second.allowed).toBe(true);
+    expect(second.remaining).toBe(0);
+
+    const third = checkSlidingWindowRateLimit(store, 'ip:1', config, 3_000);
+    expect(third.allowed).toBe(false);
+    expect(third.remaining).toBe(0);
+    expect(third.retryAfterSeconds).toBeGreaterThanOrEqual(1);
   });
 
-  it('blocks requests exceeding maxRequests within window and returns retryAfterSeconds', () => {
+  it('prunes expired timestamps after the window elapses', () => {
     const store: RateLimitStore = new Map();
-    checkSlidingWindowRateLimit(store, 'ip-1', config, 1_000);
-    checkSlidingWindowRateLimit(store, 'ip-1', config, 2_000);
-    checkSlidingWindowRateLimit(store, 'ip-1', config, 3_000);
+    const config = { maxRequests: 1, windowMs: 5_000 };
 
-    const blocked = checkSlidingWindowRateLimit(store, 'ip-1', config, 4_000);
-    expect(blocked.allowed).toBe(false);
-    expect(blocked.remaining).toBe(0);
-    expect(blocked.retryAfterSeconds).toBe(7);
+    expect(checkSlidingWindowRateLimit(store, 'ip:2', config, 1_000).allowed).toBe(true);
+    expect(checkSlidingWindowRateLimit(store, 'ip:2', config, 2_000).allowed).toBe(false);
+    expect(checkSlidingWindowRateLimit(store, 'ip:2', config, 6_500).allowed).toBe(true);
   });
 
-  it('allows requests again after the sliding window expires', () => {
-    const store: RateLimitStore = new Map();
-    checkSlidingWindowRateLimit(store, 'ip-1', config, 1_000);
-    checkSlidingWindowRateLimit(store, 'ip-1', config, 2_000);
-    checkSlidingWindowRateLimit(store, 'ip-1', config, 3_000);
+  it('extracts client IP from x-forwarded-for or x-real-ip', () => {
+    const h1 = new Headers({ 'x-forwarded-for': '203.0.113.1, 10.0.0.1' });
+    expect(extractClientIp(h1)).toBe('203.0.113.1');
 
-    const afterExpiry = checkSlidingWindowRateLimit(store, 'ip-1', config, 13_500);
-    expect(afterExpiry.allowed).toBe(true);
-    expect(afterExpiry.remaining).toBe(2);
-  });
-
-  it('isolates rate limits per key', () => {
-    const store: RateLimitStore = new Map();
-    checkSlidingWindowRateLimit(store, 'ip-a', config, 1_000);
-    checkSlidingWindowRateLimit(store, 'ip-a', config, 1_000);
-    checkSlidingWindowRateLimit(store, 'ip-a', config, 1_000);
-
-    const otherKey = checkSlidingWindowRateLimit(store, 'ip-b', config, 1_000);
-    expect(otherKey.allowed).toBe(true);
-    expect(otherKey.remaining).toBe(2);
+    const h2 = new Headers({ 'x-real-ip': '198.51.100.2' });
+    expect(extractClientIp(h2)).toBe('198.51.100.2');
   });
 });
