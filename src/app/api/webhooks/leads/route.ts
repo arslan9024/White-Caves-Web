@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { maskPhone } from '../../../../lib/leadProxy';
+import { maskPhone, normalizeUaePhone } from '../../../../lib/leadProxy';
 import {
   checkSlidingWindowRateLimit,
   extractClientIp,
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   const payload: LeadCapturePayload = {
     name: record.name.trim(),
-    phone: record.phone.trim(),
+    phone: normalizeUaePhone(record.phone),
     email: isNonEmptyString(record.email) ? record.email.trim() : undefined,
     cluster: isNonEmptyString(record.cluster) ? record.cluster.trim() : undefined,
     layout: isNonEmptyString(record.layout) ? record.layout.trim() : undefined,

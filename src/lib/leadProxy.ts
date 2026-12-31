@@ -39,6 +39,15 @@ export function maskPhone(phone: string): string {
   return `${trimmed.slice(0, 3)}****${trimmed.slice(-2)}`;
 }
 
+/** Normalizes UAE phone numbers (e.g. 050... or 97150...) to +971... format. */
+export function normalizeUaePhone(phone: string): string {
+  const cleaned = phone.trim().replace(/[\s()-]/g, '');
+  if (cleaned.startsWith('00971')) return `+${cleaned.slice(2)}`;
+  if (cleaned.startsWith('971')) return `+${cleaned}`;
+  if (/^05\d{8}$/.test(cleaned)) return `+971${cleaned.slice(1)}`;
+  return phone.trim();
+}
+
 export async function proxyLeadRequest(
   request: NextRequest,
   backendPath: '/api/leads' | '/api/viewings',
@@ -65,7 +74,7 @@ export async function proxyLeadRequest(
 
   const payload: LeadProxyPayload = {
     name: record.name.trim(),
-    phone: record.phone.trim(),
+    phone: normalizeUaePhone(record.phone),
     email: isNonEmptyString(record.email) ? record.email.trim() : undefined,
     cluster: isNonEmptyString(record.cluster) ? record.cluster.trim() : undefined,
     layout: isNonEmptyString(record.layout) ? record.layout.trim() : undefined,

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { NextRequest } from 'next/server';
-import { maskPhone, proxyLeadRequest } from './leadProxy';
+import { maskPhone, normalizeUaePhone, proxyLeadRequest } from './leadProxy';
 
 describe('leadProxy', () => {
   beforeEach(() => {
@@ -15,6 +15,15 @@ describe('leadProxy', () => {
     it('masks middle digits and handles short inputs', () => {
       expect(maskPhone('+971505760056')).toBe('+97****56');
       expect(maskPhone('1234')).toBe('****');
+    });
+  });
+
+  describe('normalizeUaePhone', () => {
+    it('normalizes 05x, 971x, and 00971x numbers to +971 format', () => {
+      expect(normalizeUaePhone('050 576 0056')).toBe('+971505760056');
+      expect(normalizeUaePhone('971505760056')).toBe('+971505760056');
+      expect(normalizeUaePhone('00971505760056')).toBe('+971505760056');
+      expect(normalizeUaePhone('+971505760056')).toBe('+971505760056');
     });
   });
 
