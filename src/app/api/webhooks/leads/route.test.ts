@@ -34,4 +34,30 @@ describe('POST /api/webhooks/leads', () => {
     expect(data.leadId).toMatch(/^wc-lead-/);
     expect(typeof data.timestamp).toBe('string');
   });
+
+  it('returns 429 with Retry-After header when rate limit is exceeded', async () => {
+    const ip = '203.0.113.99';
+    let lastStatus = 200;
+    let retryAfter: string | null = null;
+
+    for (let i = 0; i < 15; i += 1) {
+      const req = new NextRequest('http://localhost:3001/api/webhooks/leads', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-forwarded-for': ip,
+        },
+        body: JSON.stringify({ name: 'Test User' }),
+      });
+      const res = await POST(req);
+      lastStatus = res.status;
+      if (res.status === 429) {
+        retryAfter = res.headers.get('Retry-After');
+        break;
+      }
+    }
+
+    expect(lastStatus).toBe(429);
+    expect(retryAfter).toBeTruthy();
+  });
 });
