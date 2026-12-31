@@ -1,5 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { maskPhone } from '../../../../lib/leadProxy';
+import {
+  checkSlidingWindowRateLimit,
+  extractClientIp,
+  type RateLimitStore,
+} from '../../../../lib/rateLimiter.fp';
+import {
+  LEADS_RATE_LIMIT,
+  RATE_LIMIT_ERROR_MESSAGE,
+} from '../../../../lib/rateLimiter.constants';
+
+const webhookLeadsRateLimitStore: RateLimitStore = new Map();
 
 export interface LeadCapturePayload {
   name: string;
@@ -23,6 +34,18 @@ function isNonEmptyString(value: unknown): value is string {
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const ip = extractClientIp(request.headers);
+  const rate = checkSlidingWindowRateLimit(
+    webhookLeadsRateLimitStore,
+    `webhook-leads:${ip}`,
+    LEADS_RATE_LIMIT,
+  );
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { ok: false, error: RATE_LIMIT_ERROR_MESSAGE },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil((rate.resetAtMs - Date.now()) / 1000)) } }
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();
