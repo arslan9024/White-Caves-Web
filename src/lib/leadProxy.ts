@@ -12,6 +12,7 @@ export interface LeadProxyPayload {
   source?: string;
   notes?: string;
   utmSource?: string;
+  utmCampaign?: string;
   socialLeadAttributionTag?: string;
   damacGatePassStatus?: string;
   gatePassCode?: string;
