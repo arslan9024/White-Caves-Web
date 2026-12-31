@@ -9,7 +9,7 @@ import {
   PROPERTY_USAGE_CATEGORIES,
   SALE_MARKET_TYPES,
   TRANSACTION_PURPOSES,
-} from '../../../shared/contracts/propertyOntology.constants';
+} from '../../shared/contracts/propertyOntology.constants';
 
 export interface OntologyCombinationCase {
   readonly id: string;

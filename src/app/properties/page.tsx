@@ -13,21 +13,52 @@ export const metadata = {
   description: 'Explore the complete verified collection of ultra-prime villas, waterfront penthouses, and branded residences across Dubai.',
 };
 
+interface PropertiesSearchParams {
+  areaId?: string;
+  purpose?: string;
+  usage?: string;
+  construction?: string;
+  market?: string;
+}
+
 async function PropertyDirectoryLoader({
   searchParams,
 }: {
-  searchParams?: Promise<{ areaId?: string }>;
+  searchParams?: Promise<PropertiesSearchParams>;
 }) {
   const resolvedParams = searchParams ? await searchParams : undefined;
   const areaId = resolvedParams?.areaId;
   const verifiedProperties = await fetchVerifiedInventory(areaId ? { areaId } : undefined);
-  return <PropertyDirectory initialProperties={verifiedProperties} initialAreaId={areaId} />;
+  const activeAxes = [
+    resolvedParams?.purpose ? `Purpose: ${resolvedParams.purpose}` : null,
+    resolvedParams?.usage ? `Usage: ${resolvedParams.usage}` : null,
+    resolvedParams?.construction ? `Construction: ${resolvedParams.construction}` : null,
+    resolvedParams?.market ? `Market: ${resolvedParams.market}` : null,
+  ].filter(Boolean);
+
+  return (
+    <>
+      {activeAxes.length > 0 && (
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6 flex flex-wrap gap-2">
+          {activeAxes.map((label) => (
+            <span
+              key={label}
+              className="px-3 py-1 rounded-full bg-[#E31E24]/10 text-[#E31E24] text-xs font-bold uppercase tracking-wider"
+            >
+              {label}
+            </span>
+          ))}
+        </div>
+      )}
+      <PropertyDirectory initialProperties={verifiedProperties} initialAreaId={areaId} />
+    </>
+  );
 }
 
 export default function PropertiesPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ areaId?: string }>;
+  searchParams?: Promise<PropertiesSearchParams>;
 }) {
   return (
     <div className="relative min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white selection:bg-[#E31E24] selection:text-zinc-900 dark:text-white">
