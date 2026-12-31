@@ -10,7 +10,6 @@ import {
   MapPin,
   ShieldCheck,
   CheckCircle2,
-  Phone,
   FileText,
   CreditCard,
 } from 'lucide-react';

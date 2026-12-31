@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   title: "White Caves Real Estate | Luxury Properties Dubai",
   description: "Discover premier luxury real estate, off-plan projects, and high-yield investment properties in Dubai with White Caves Real Estate LLC.",
   keywords: ["Dubai Real Estate", "White Caves", "Luxury Villas Dubai", "Offplan Dubai", "Palm Jumeirah", "Downtown Dubai"],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "White Caves Real Estate LLC | Dubai",
     description: "Discover premier luxury real estate, off-plan projects, and high-yield investment properties in Dubai.",
@@ -37,6 +40,12 @@ export const metadata: Metadata = {
     ],
     locale: "en_AE",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "White Caves Real Estate | Luxury Properties Dubai",
+    description: "Discover premier luxury real estate, off-plan projects, and high-yield investment properties in Dubai.",
+    images: ["/images/dubai-skyline.jpg"],
   },
   icons: {
     icon: "/favicon.svg",

@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/Hero';
 import { RegulatoryTrustStrip } from '@/components/TrustStrip';
@@ -12,10 +13,6 @@ import { FeaturesSection } from '@/components/Features';
 import { PrivateClientDesk } from '@/components/Features/PrivateClientDesk';
 import { GlobalInvestorDesks } from '@/components/Features/GlobalInvestorDesks';
 import { AreaGuideGrid } from '@/components/AreaGuides';
-import { InteractiveMap } from '@/components/Map';
-import { DubaiSunsetGallery } from '@/components/Gallery';
-import { InterestWizard } from '@/components/InterestWizard';
-import { ToolsDashboard } from '@/components/Tools';
 import { MobileAppBanner } from '@/components/MobileAppBanner';
 import { TestimonialsSection } from '@/components/Testimonials';
 import { TeamGrid } from '@/components/Team';
@@ -23,10 +20,15 @@ import { ContactCTA } from '@/components/ContactCTA';
 import { Footer } from '@/components/Footer';
 import { WhatsAppConciergePill } from '@/components/Concierge';
 import { ScrollLeadCaptureBanner } from '@/components/Concierge/ScrollLeadCaptureBanner';
-import { QuickSearchModal } from '@/components/QuickSearch';
 import { fetchPublicRentals, fetchVerifiedInventory } from '@/lib/inventoryApi';
 import { MARKET_STATS } from '@/data/market.data';
 import { TEAM_MEMBERS } from '@/data/team.data';
+
+const InteractiveMap = dynamic(() => import('@/components/Map').then((m) => m.InteractiveMap));
+const InterestWizard = dynamic(() => import('@/components/InterestWizard').then((m) => m.InterestWizard));
+const DubaiSunsetGallery = dynamic(() => import('@/components/Gallery').then((m) => m.DubaiSunsetGallery));
+const ToolsDashboard = dynamic(() => import('@/components/Tools').then((m) => m.ToolsDashboard));
+const QuickSearchModal = dynamic(() => import('@/components/QuickSearch').then((m) => m.QuickSearchModal));
 
 export const instant = false;
 

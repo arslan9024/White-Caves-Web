@@ -21,18 +21,20 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [unit, setUnitState] = useState<SupportedUnit>('SqFt');
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem('wc_currency') as SupportedCurrency | null;
-      if (saved && SUPPORTED_CURRENCIES.includes(saved)) {
-        setCurrencyState(saved);
+    queueMicrotask(() => {
+      try {
+        const saved = window.localStorage.getItem('wc_currency') as SupportedCurrency | null;
+        if (saved && SUPPORTED_CURRENCIES.includes(saved)) {
+          setCurrencyState(saved);
+        }
+        const savedUnit = window.localStorage.getItem('wc_unit') as SupportedUnit | null;
+        if (savedUnit === 'SqFt' || savedUnit === 'SqM') {
+          setUnitState(savedUnit);
+        }
+      } catch {
+        // Ignore storage access errors
       }
-      const savedUnit = window.localStorage.getItem('wc_unit') as SupportedUnit | null;
-      if (savedUnit === 'SqFt' || savedUnit === 'SqM') {
-        setUnitState(savedUnit);
-      }
-    } catch {
-      // Ignore storage access errors
-    }
+    });
 
     const onPrefsChange = (e: Event) => {
       const detail = (e as CustomEvent<{ currency?: SupportedCurrency; unit?: SupportedUnit }>).detail;
