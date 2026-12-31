@@ -61,6 +61,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${outfit.variable} ${inter.variable} h-full antialiased`}>
       <head>
+        <link rel="preconnect" href="https://server.whitecaves.com" />
+        <link rel="dns-prefetch" href="https://server.whitecaves.com" />
         {/* Migrate stale localStorage key so old "dark" value never overrides light default */}
         <script
           dangerouslySetInnerHTML={{
