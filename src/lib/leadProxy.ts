@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServiceOrigin } from '../../shared/contracts/ports.config';
+import { validateLeadPayload } from './leadSchema.fp';
 
 export interface LeadProxyPayload {
   name: string;
@@ -60,48 +61,11 @@ export async function proxyLeadRequest(
     return NextResponse.json({ ok: false, error: 'Invalid JSON payload' }, { status: 400 });
   }
 
-  if (typeof body !== 'object' || body === null) {
-    return NextResponse.json({ ok: false, error: 'Request body must be an object' }, { status: 400 });
+  const validation = validateLeadPayload(body, defaultSource);
+  if (!validation.ok) {
+    return NextResponse.json({ ok: false, error: validation.error }, { status: 400 });
   }
-
-  const record = body as Record<string, unknown>;
-  if (!isNonEmptyString(record.name) || !isNonEmptyString(record.phone)) {
-    return NextResponse.json(
-      { ok: false, error: 'Both name and phone are required' },
-      { status: 400 }
-    );
-  }
-
-  const payload: LeadProxyPayload = {
-    name: record.name.trim(),
-    phone: normalizeUaePhone(record.phone),
-    email: isNonEmptyString(record.email) ? record.email.trim() : undefined,
-    cluster: isNonEmptyString(record.cluster) ? record.cluster.trim() : undefined,
-    layout: isNonEmptyString(record.layout) ? record.layout.trim() : undefined,
-    propertyId: isNonEmptyString(record.propertyId) ? record.propertyId.trim() : undefined,
-    preferredDate: isNonEmptyString(record.preferredDate) ? record.preferredDate.trim() : undefined,
-    source: isNonEmptyString(record.source) ? record.source.trim() : defaultSource,
-    notes: isNonEmptyString(record.notes) ? record.notes.trim() : undefined,
-    utmSource: isNonEmptyString(record.utmSource) ? record.utmSource.trim() : undefined,
-    utmCampaign: isNonEmptyString(record.utmCampaign)
-      ? record.utmCampaign.trim()
-      : isNonEmptyString(record.utm_campaign)
-        ? record.utm_campaign.trim()
-        : undefined,
-    socialLeadAttributionTag: isNonEmptyString(record.socialLeadAttributionTag)
-      ? record.socialLeadAttributionTag.trim()
-      : undefined,
-    damacGatePassStatus: isNonEmptyString(record.damacGatePassStatus)
-      ? record.damacGatePassStatus.trim()
-      : undefined,
-    gatePassCode: isNonEmptyString(record.gatePassCode) ? record.gatePassCode.trim() : undefined,
-    businessActivity:
-      record.businessActivity === 'BUY_SELL_OFF_PLAN' ||
-      record.businessActivity === 'BUY_SELL_SECONDARY' ||
-      record.businessActivity === 'LEASING'
-        ? record.businessActivity
-        : undefined,
-  };
+  const payload = validation.data;
 
   const leadId = `wc-lead-${Date.now()}`;
   const defaultServerUrl =

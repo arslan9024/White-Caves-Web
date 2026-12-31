@@ -17,4 +17,8 @@ export interface Property {
   cluster?: string;
   furnished?: boolean;
   virtualTourUrl?: string;
+  purpose?: 'SALE' | 'RENT' | string;
+  usageCategory?: 'RESIDENTIAL' | 'COMMERCIAL' | string;
+  constructionStatus?: 'OFF_PLAN' | 'READY' | string;
+  saleMarketType?: 'PRIMARY' | 'SECONDARY' | string;
 }

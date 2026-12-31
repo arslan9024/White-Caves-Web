@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { maskPhone, normalizeUaePhone } from '../../../../lib/leadProxy';
+import { maskPhone } from '../../../../lib/leadProxy';
+import { validateLeadPayload } from '../../../../lib/leadSchema.fp';
 import {
   checkSlidingWindowRateLimit,
   extractClientIp,
@@ -53,16 +54,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ ok: false, error: 'Invalid JSON payload' }, { status: 400 });
   }
 
-  if (typeof body !== 'object' || body === null) {
-    return NextResponse.json({ ok: false, error: 'Request body must be an object' }, { status: 400 });
-  }
-
-  const record = body as Record<string, unknown>;
-  if (!isNonEmptyString(record.name) || !isNonEmptyString(record.phone)) {
-    return NextResponse.json(
-      { ok: false, error: 'Both name and phone are required' },
-      { status: 400 }
-    );
+  const validation = validateLeadPayload(body, 'white-caves-web-dh2');
+  if (!validation.ok) {
+    return NextResponse.json({ ok: false, error: validation.error }, { status: 400 });
   }
 
   const expectedSecret = process.env.LEAD_WEBHOOK_SECRET;
@@ -73,15 +67,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
   }
 
-  const payload: LeadCapturePayload = {
-    name: record.name.trim(),
-    phone: normalizeUaePhone(record.phone),
-    email: isNonEmptyString(record.email) ? record.email.trim() : undefined,
-    cluster: isNonEmptyString(record.cluster) ? record.cluster.trim() : undefined,
-    layout: isNonEmptyString(record.layout) ? record.layout.trim() : undefined,
-    source: isNonEmptyString(record.source) ? record.source.trim() : 'white-caves-web-dh2',
-    notes: isNonEmptyString(record.notes) ? record.notes.trim() : undefined,
-  };
+  const payload: LeadCapturePayload = validation.data;
 
   const leadId = `wc-lead-${Date.now()}`;
   const defaultServerUrl =

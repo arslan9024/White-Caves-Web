@@ -16,6 +16,12 @@ export const PropertyDirectory = ({ initialProperties, initialAreaId }: Property
   const areaId = searchParams.get('areaId') ?? initialAreaId;
   const [properties, setProperties] = useState<Property[]>(initialProperties);
   const [selectedStatus, setSelectedStatus] = useState<string>('All');
+  const [selectedPurpose, setSelectedPurpose] = useState<string>(searchParams.get('purpose') ?? 'All');
+  const [selectedUsage, setSelectedUsage] = useState<string>(searchParams.get('usage') ?? 'All');
+  const [selectedConstruction, setSelectedConstruction] = useState<string>(
+    searchParams.get('construction') ?? 'All',
+  );
+  const [selectedMarket, setSelectedMarket] = useState<string>(searchParams.get('market') ?? 'All');
   const [selectedType, setSelectedType] = useState<string>('All');
   const [selectedLocation, setSelectedLocation] = useState<string>('All');
   const [sortOption, setSortOption] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
@@ -35,6 +41,12 @@ export const PropertyDirectory = ({ initialProperties, initialAreaId }: Property
   const filteredProperties = useMemo(() => {
     return properties
       .filter((p) => (selectedStatus === 'All' ? true : p.status === selectedStatus))
+      .filter((p) => (selectedPurpose === 'All' ? true : p.purpose === selectedPurpose))
+      .filter((p) => (selectedUsage === 'All' ? true : p.usageCategory === selectedUsage))
+      .filter((p) =>
+        selectedConstruction === 'All' ? true : p.constructionStatus === selectedConstruction,
+      )
+      .filter((p) => (selectedMarket === 'All' ? true : p.saleMarketType === selectedMarket))
       .filter((p) => (selectedType === 'All' ? true : p.type === selectedType))
       .filter((p) => (selectedLocation === 'All' ? true : p.location.includes(selectedLocation)))
       .sort((a, b) => {
@@ -67,6 +79,47 @@ export const PropertyDirectory = ({ initialProperties, initialAreaId }: Property
       {/* Filter Ribbon */}
       <div className="p-6 rounded-2xl bg-zinc-100/60 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex flex-wrap items-center gap-3">
+          {/* 4-Axis Ontology Filters */}
+          <select
+            value={selectedPurpose}
+            onChange={(e) => setSelectedPurpose(e.target.value)}
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-500"
+          >
+            <option value="All">All Purpose</option>
+            <option value="BUY">Buy</option>
+            <option value="RENT">Rent</option>
+          </select>
+
+          <select
+            value={selectedUsage}
+            onChange={(e) => setSelectedUsage(e.target.value)}
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-500"
+          >
+            <option value="All">All Usage</option>
+            <option value="RESIDENTIAL">Residential</option>
+            <option value="COMMERCIAL">Commercial</option>
+          </select>
+
+          <select
+            value={selectedConstruction}
+            onChange={(e) => setSelectedConstruction(e.target.value)}
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-500"
+          >
+            <option value="All">All Construction</option>
+            <option value="READY">Ready</option>
+            <option value="OFF_PLAN">Off-Plan</option>
+          </select>
+
+          <select
+            value={selectedMarket}
+            onChange={(e) => setSelectedMarket(e.target.value)}
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-red-500"
+          >
+            <option value="All">All Market</option>
+            <option value="PRIMARY">Primary</option>
+            <option value="SECONDARY">Secondary</option>
+          </select>
+
           {/* Status Chips */}
           <div className="flex bg-white dark:bg-zinc-950 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800">
             {['All', 'For Rent', 'Ready', 'Off-Plan'].map((st) => (
