@@ -54,7 +54,17 @@ export const PropertyDirectory = ({ initialProperties, initialAreaId }: Property
         if (sortOption === 'price-desc') return b.price - a.price;
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       });
-  }, [properties, selectedStatus, selectedType, selectedLocation, sortOption]);
+  }, [
+    properties,
+    selectedStatus,
+    selectedPurpose,
+    selectedUsage,
+    selectedConstruction,
+    selectedMarket,
+    selectedType,
+    selectedLocation,
+    sortOption,
+  ]);
 
   const locations = [
     'All',

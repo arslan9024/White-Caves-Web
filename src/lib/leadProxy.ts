@@ -29,10 +29,6 @@ export interface LeadProxyResult {
   timestamp: string;
 }
 
-function isNonEmptyString(value: unknown): value is string {
-  return typeof value === 'string' && value.trim().length > 0;
-}
-
 /** Masks phone numbers for structured logs (AEG-043-P). */
 export function maskPhone(phone: string): string {
   const trimmed = phone.trim();

@@ -30,10 +30,6 @@ interface LeadCaptureResult {
   timestamp: string;
 }
 
-function isNonEmptyString(value: unknown): value is string {
-  return typeof value === 'string' && value.trim().length > 0;
-}
-
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const ip = extractClientIp(request.headers);
   const rate = checkSlidingWindowRateLimit(
