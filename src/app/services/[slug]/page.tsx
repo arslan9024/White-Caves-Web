@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { WHITE_CAVES_SERVICES_CATALOG } from '../../../../../shared/contracts/servicesCatalog.constants';
+import { WHITE_CAVES_SERVICES_CATALOG } from '../../../../shared/contracts/servicesCatalog.constants';
 
 interface ServiceDetailPageProps {
   params: Promise<{ slug: string }>;
